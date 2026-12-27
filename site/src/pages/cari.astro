@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { getMeta } from '../lib/data';
+import { href } from '../lib/url';
+
+const meta = getMeta();
+const q = Astro.url.searchParams.get('q') || '';
+---
+
+<Base title="Cari" description="Cari lema Bahasa Jawa Banyumasan (Ngapak) atau arti bahasa Indonesia di kamus daring." page="cari">
+  <div class="wrap page">
+    <h1>Cari kamus</h1>
+    <p class="muted">Cari di {meta.totalEntries.toLocaleString('id-ID')} lema. Pilih arah: <em>Ngapak → Indonesia</em> mencari di lema dan sublema; <em>Indonesia → Ngapak</em> mencari kata Indonesia di dalam definisi.</p>
+
+    <div id="search-app" data-search-url={href('data/search.json')} data-base={href('lema/')}>
+      <div class="search-hero" style="margin-bottom:0.4rem">
+        <input id="q" type="search" value={q} placeholder="Ketik lema Ngapak atau kata Indonesia…" aria-label="Kata kunci" autocomplete="off" autofocus />
+        <button type="button" id="clear" style="background:var(--panel);color:var(--ink);border:1.5px solid var(--line)">Bersihkan</button>
+      </div>
+
+      <div class="search-controls">
+        <div class="mode-switch" role="group" aria-label="Arah pencarian">
+          <button type="button" data-mode="lema" aria-pressed="true" title="Cari lema dan sublema berbahasa Ngapak">Ngapak → Indonesia</button>
+          <button type="button" data-mode="arti" aria-pressed="false" title="Cari kata Indonesia di dalam definisi">Indonesia → Ngapak</button>
+        </div>
+        <label>Kelas kata
+          <select id="pos">
+            <option value="">semua</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="result-meta" class="result-meta">Memuat indeks pencarian…</div>
+      <ul id="results" class="results" aria-live="polite"></ul>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { initSearch } from '../scripts/search';
+  initSearch();
+</script>

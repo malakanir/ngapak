@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { getMeta } from '../lib/data';
+import { href } from '../lib/url';
+
+const meta = getMeta();
+---
+
+<Base title="Tentang & lisensi" description="Tentang Kamus Bahasa Jawa Banyumasan–Indonesia daring ini, sumber, lisensi, dan catatan kualitas data." page="tentang">
+  <div class="wrap page">
+    <h1>Tentang kamus ini</h1>
+    <div class="prose">
+      <p>
+        Situs ini adalah versi digital dari <em>Kamus Bahasa Jawa Banyumasan–Indonesia</em> yang disusun
+        Balai Bahasa Provinsi Jawa Tengah dan diterbitkan tahun 2015 (ISBN 978-602-7664-63-0).
+        Kamus ini memuat lema berbahasa Jawa Banyumasan (Ngapak) beserta artinya dalam bahasa Indonesia,
+        termasuk sublema, contoh pemakaian, dan varian.
+      </p>
+      <p>
+        Saat ini tersedia <strong>{meta.totalEntries.toLocaleString('id-ID')} lema</strong> dan
+        <strong>{meta.totalSubentries.toLocaleString('id-ID')} sublema</strong> dalam
+        {meta.letters.length} huruf awal (A–Y, termasuk É).
+      </p>
+
+      <h2>Sumber &amp; lisensi</h2>
+      <p>
+        Naskah sumber dipindai dari <a href="https://commons.wikimedia.org/wiki/File:Kamus_Bahasa_Jawa_Banyumasan-Indonesia.pdf" rel="noopener">Wikimedia Commons</a>,
+        berstatus <strong>domain publik</strong> (karya Pemerintah Indonesia yang tidak dilindungi hak cipta).
+        Teks situs ini dihasilkan melalui OCR (pengenalan karakter optik) atas pindaian tersebut, kemudian
+        diurai menjadi data terstruktur per lema.
+      </p>
+
+      <h2>Catatan kualitas data</h2>
+      <ul>
+        <li>Data berasal dari OCR, sehingga <strong>masih mungkin ada salah baca</strong>: huruf yang tertukar (mis. <span class="kbd">l</span>/<span class="kbd">i</span>), spasi yang hilang, atau tanda baca yang berubah.</li>
+        <li>Sebagian lema belum memiliki kelas kata atau definisi lengkap karena terbaca tidak sempurna.</li>
+        <li>Satu halaman pindaian (PDF halaman 284, sekitar halaman cetak 246) rusak/hitam total sehingga lema di dalamnya belum ada.</li>
+        <li>Koreksi dilakukan bertahap dengan alat proofreading internal. {meta.correctionsApplied ? <>Sejauh ini <strong>{meta.correctionsApplied.toLocaleString('id-ID')} entri</strong> telah dikoreksi manual{meta.correctionsUpdatedAt ? ` (terakhir ${meta.correctionsUpdatedAt.slice(0, 10)})` : ''}.</> : <>Belum ada koreksi manual yang diterapkan pada data ini.</>}</li>
+      </ul>
+      <p>
+        Jika menemukan kesalahan, mohon bandingkan dengan naskah asli sebelum mengutip untuk keperluan resmi.
+      </p>
+
+      <h2>Teknologi</h2>
+      <ul>
+        <li>Halaman lema dihasilkan statis dengan <a href="https://astro.build" rel="noopener">Astro</a>, tiap lema punya halaman sendiri.</li>
+        <li>Pencarian berjalan di browser menggunakan <a href="https://github.com/lucaong/minisearch" rel="noopener">MiniSearch</a> — tanpa server.</li>
+        <li>OCR: Tesseract (bahasa Indonesia + Inggris), pemisahan dua kolom per halaman.</li>
+      </ul>
+
+      <p style="margin-top:1.6rem"><a href={href('')}>← Kembali ke beranda</a></p>
+    </div>
+  </div>
+</Base>

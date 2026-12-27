@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEntries, getMeta, letterOf, truncate, type Entry } from '../../lib/data';
+import { href } from '../../lib/url';
+
+export function getStaticPaths() {
+  const entries = getEntries();
+  const meta = getMeta();
+  const byLetter = new Map<string, Entry[]>();
+  for (const e of entries) {
+    const ch = letterOf(e);
+    if (!byLetter.has(ch)) byLetter.set(ch, []);
+    byLetter.get(ch)!.push(e);
+  }
+  return meta.letters.map((l) => ({
+    params: { huruf: l.ch.toLowerCase() },
+    props: {
+      ch: l.ch,
+      count: l.count,
+      items: byLetter.get(l.ch) || [],
+    },
+  }));
+}
+
+const { ch, count, items } = Astro.props;
+const letters = getMeta().letters;
+const idx = letters.findIndex((l) => l.ch === ch);
+const prev = idx > 0 ? letters[idx - 1] : null;
+const next = idx < letters.length - 1 ? letters[idx + 1] : null;
+const subtitle = `/kamus/${ch.toLowerCase()}/`;
+---
+
+<Base title={`Lema huruf ${ch}`} description={`Daftar ${count} lema Kamus Bahasa Jawa Banyumasan–Indonesia yang berawalan huruf ${ch}.`} page="kamus">
+  <div class="wrap page">
+    <p class="breadcrumb"><a href={href('')}>Beranda</a> › Huruf {ch}</p>
+    <h1>Huruf {ch}</h1>
+    <p class="muted">{count} lema berawalan {ch}.</p>
+
+    <nav class="letters" style="margin-bottom:1.4rem" aria-label="Huruf lain">
+      {letters.map((l) => (
+        <a class="letter-card" href={href(`kamus/${l.ch.toLowerCase()}/`)} aria-current={l.ch === ch ? 'page' : undefined} style={l.ch === ch ? 'border-color:var(--accent);background:var(--accent-soft)' : undefined}>
+          <span class="ch">{l.ch}</span>
+          <span class="n">{l.count}</span>
+        </a>
+      ))}
+    </nav>
+
+    <ul class="entry-list">
+      {items.map((e) => (
+        <li>
+          <div class="head">
+            <a class="lemma" href={href(`lema/${e.id}/`)}>{e.lemma}</a>
+            {e.homonym && <span class="hom">{e.homonym}</span>}
+            {e.pos && <span class="pos-tag">{e.pos}</span>}
+          </div>
+          <div class="def">{truncate(e.text || '(belum ada definisi)', 130)}</div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="pager">
+      {prev ? <a href={href(`kamus/${prev.ch.toLowerCase()}/`)}><span class="dir">← Sebelumnya</span>Huruf {prev.ch}</a> : <span />}
+      {next ? <a class="next" href={href(`kamus/${next.ch.toLowerCase()}/`)}><span class="dir">Berikutnya →</span>Huruf {next.ch}</a> : <span />}
+    </div>
+  </div>
+</Base>

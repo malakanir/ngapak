@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntries, getMeta, truncate } from '../lib/data';
+import { href } from '../lib/url';
+
+const meta = getMeta();
+const entries = getEntries();
+// pilih beberapa lema "acak" yang stabil (tanpa Math.random saat build) untuk contoh
+const sample = ['abid', 'banyumasan', 'ngapak', 'kencot', 'mruput', 'guyub']
+  .map((id) => entries.find((e) => e.id === id))
+  .filter(Boolean);
+---
+
+<Base page="home">
+  <div class="wrap page">
+    <section>
+      <h1>Kamus Bahasa Jawa Banyumasan – Indonesia</h1>
+      <p class="muted" style="max-width:640px">
+        Kamus <strong>Ngapak</strong> dua arah: cari lema berbahasa Jawa Banyumasan beserta artinya dalam
+        bahasa Indonesia, atau telusuri kata Indonesia untuk menemukan lema Ngapak-nya.
+        Berisi {meta.totalEntries.toLocaleString('id-ID')} lema dan {meta.totalSubentries.toLocaleString('id-ID')} sublema.
+      </p>
+
+      <form class="search-hero" action={href('cari/')} method="get" role="search">
+        <input type="search" name="q" placeholder="Mis. kencot, guyub, ngapa…" aria-label="Cari di kamus" autofocus />
+        <button type="submit">Cari</button>
+      </form>
+      <p class="small muted">Tips: di halaman pencarian ada pilihan <em>Ngapak → Indonesia</em> (cari lema) dan <em>Indonesia → Ngapak</em> (cari arti).</p>
+    </section>
+
+    <section style="margin-top:2rem">
+      <h2>Telusuri per huruf</h2>
+      <div class="letters">
+        {meta.letters.map((l) => (
+          <a class="letter-card" href={href(`kamus/${l.ch.toLowerCase()}/`)}>
+            <span class="ch">{l.ch}</span>
+            <span class="n">{l.count}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {sample.length > 0 && (
+      <section style="margin-top:2.2rem">
+        <h2>Contoh lema</h2>
+        <ul class="entry-list">
+          {sample.map((e) => (
+            <li>
+              <div class="head">
+                <a class="lemma" href={href(`lema/${e.id}/`)}>{e.lemma}</a>
+                {e.homonym && <span class="hom">{e.homonym}</span>}
+                {e.pos && <span class="pos-tag">{e.pos}</span>}
+              </div>
+              <div class="def">{truncate(e.text || '(belum ada definisi)', 150)}</div>
+            </li>
+          ))}
+        </ul>
+        <p class="small"><a href={href('cari/')}>Lihat semua lema →</a></p>
+      </section>
+    )}
+  </div>
+</Base>

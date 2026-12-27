@@ -1,0 +1,20 @@
+# dependensi & hasil build situs
+site/node_modules/
+site/dist/
+site/.astro/
+site/build.log
+site/src/data/entries.json
+site/src/data/meta.json
+site/public/data/search.json
+
+# artefak lokal / berubah saat proofreading
+data/scan_cache/
+data/corrections.json
+data/ocr/_tmp/
+scripts/__pycache__/
+site/scripts/__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { href } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  page?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = 'Kamus Bahasa Jawa Banyumasan (Ngapak) – Indonesia daring: cari lema Ngapak, arti bahasa Indonesia, dan daftar per huruf.',
+  page = '',
+  noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · Kamus Ngapak–Indonesia` : 'Kamus Bahasa Jawa Banyumasan (Ngapak) – Indonesia';
+const canonical = new URL(Astro.url.pathname, Astro.site || 'https://malakanir.github.io').toString();
+const canonicalFixed = canonical.replace(/\/?$/, '/');
+const q = Astro.url.searchParams.get('q') || '';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalFixed} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content={canonicalFixed} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={href('')}>
+          Kamus Ngapak–Indonesia
+          <small>Bahasa Jawa Banyumasan</small>
+        </a>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href={href('')} aria-current={page === 'home' ? 'page' : undefined}>Beranda</a>
+          <a href={href('cari/')} aria-current={page === 'cari' ? 'page' : undefined}>Cari</a>
+          <a href={href('tentang/')} aria-current={page === 'tentang' ? 'page' : undefined}>Tentang</a>
+        </nav>
+        <form class="header-search" action={href('cari/')} method="get" role="search">
+          <input type="search" name="q" value={q} placeholder="Cari lema atau arti…" aria-label="Cari di kamus" />
+          <button type="submit">Cari</button>
+        </form>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>Sumber: <em>Kamus Bahasa Jawa Banyumasan–Indonesia</em> (Balai Bahasa Provinsi Jawa Tengah, 2015), domain publik.</span>
+        <span><a href={href('tentang/')}>Tentang &amp; lisensi</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "kamus-ngapak-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "prepare-data": "node scripts/prepare-data.mjs",
+    "dev": "npm run prepare-data && astro dev",
+    "build": "npm run prepare-data && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "minisearch": "^7.3.0"
+  }
+}

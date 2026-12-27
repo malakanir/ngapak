@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base title="Halaman tidak ditemukan" noindex>
+  <div class="wrap page">
+    <h1>404 — Halaman tidak ditemukan</h1>
+    <p class="muted">Lema atau halaman yang Anda cari tidak ada.</p>
+    <form class="search-hero" action={href('cari/')} method="get" role="search">
+      <input type="search" name="q" placeholder="Cari lema atau arti…" aria-label="Cari di kamus" />
+      <button type="submit">Cari</button>
+    </form>
+    <p><a href={href('')}>← Kembali ke beranda</a></p>
+  </div>
+</Base>

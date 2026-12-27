@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proofreader Kamus Ngapak</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Proofreader Kamus Ngapak</h1>
+      <span id="progress" class="progress"></span>
+    </div>
+    <nav id="tabs" class="tabs"></nav>
+    <div class="actions">
+      <button id="applyBtn" title="Tulis koreksi ke data/entries.json">Terapkan ke entries.json</button>
+      <span id="applyMsg" class="msg"></span>
+    </div>
+  </header>
+
+  <main>
+    <aside id="listPane" class="list-pane">
+      <div class="list-tools">
+        <input id="searchBox" type="search" placeholder="Cari lema di antrean…">
+        <label class="chk"><input id="onlyPending" type="checkbox" checked> sembunyikan yang sudah OK</label>
+      </div>
+      <ul id="list" class="list"></ul>
+    </aside>
+
+    <section id="editorPane" class="editor-pane">
+      <div id="editorEmpty" class="empty">Pilih entri di kiri untuk mulai memeriksa.</div>
+
+      <div id="editor" hidden>
+        <div class="entry-head">
+          <div>
+            <div class="badges" id="badges"></div>
+            <div class="pageinfo" id="pageinfo"></div>
+          </div>
+          <div class="nav">
+            <button id="prevBtn" title="Sebelumnya (Alt+←)">◀</button>
+            <span id="posCounter"></span>
+            <button id="nextBtn" title="Berikutnya (Alt+→)">▶</button>
+          </div>
+        </div>
+
+        <div class="work">
+          <div class="fields">
+            <div class="row">
+              <label>Lemma <input id="fLemma" type="text" autocomplete="off"></label>
+              <label class="sm">Homonim <input id="fHom" type="text" maxlength="6" placeholder="I/II"></label>
+              <label class="pos">Kelas kata
+                <select id="fPos">
+                  <option value="">(kosong)</option>
+                  <option>n</option><option>v</option><option>a</option><option>adv</option>
+                  <option>p</option><option>pron</option><option>num</option><option>konj</option>
+                  <option>ket</option><option>krm</option><option>ew</option><option>sn</option>
+                  <option>akr</option><option>ark</option><option>pb</option><option>pt</option>
+                </select>
+              </label>
+            </div>
+            <label>Varian (pisah koma) <input id="fAlt" type="text" autocomplete="off"></label>
+            <label>Definisi / teks <textarea id="fText" rows="5"></textarea></label>
+            <label class="note">Catatan (opsional) <input id="fNote" type="text" autocomplete="off"></label>
+
+            <div class="ctx">
+              <div><b>Sebelum:</b> <span id="ctxPrev"></span></div>
+              <div><b>Sesudah:</b> <span id="ctxNext"></span></div>
+            </div>
+
+            <div class="buttons">
+              <button id="saveBtn" class="primary" title="Ctrl+Enter">Simpan &amp; Lanjut</button>
+              <button id="okBtn" title="Tandai sudah benar tanpa edit">Tandai OK &amp; Lanjut</button>
+              <button id="skipBtn">Lewati</button>
+              <button id="resetBtn" title="Hapus status/koreksi entri ini">Hapus status</button>
+              <span id="saveMsg" class="msg"></span>
+            </div>
+          </div>
+
+          <div class="source">
+            <div class="source-head">
+              <span>Scan halaman</span>
+              <label class="chk"><input id="zoomChk" type="checkbox"> zoom 100%</label>
+              <a id="openPage" target="_blank" rel="noopener">buka halaman ↗</a>
+            </div>
+            <div class="scan-box" id="scanBox">
+              <img id="scanImg" alt="scan halaman kamus">
+            </div>
+            <details class="raw">
+              <summary>Baris OCR mentah</summary>
+              <pre id="rawLines"></pre>
+            </details>
+            <details class="raw">
+              <summary>Sublema (<span id="subCount">0</span>)</summary>
+              <ul id="subList" class="subs"></ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

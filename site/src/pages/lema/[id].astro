@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEntries, letterOf, truncate, type Entry } from '../../lib/data';
+import { href } from '../../lib/url';
+
+export function getStaticPaths() {
+  const entries = getEntries();
+  const byLetter = new Map<string, Entry[]>();
+  for (const e of entries) {
+    const ch = letterOf(e);
+    if (!byLetter.has(ch)) byLetter.set(ch, []);
+    byLetter.get(ch)!.push(e);
+  }
+  const prevOf = new Map<string, string>();
+  const nextOf = new Map<string, string>();
+  for (const list of byLetter.values()) {
+    for (let i = 0; i < list.length; i++) {
+      if (i > 0) prevOf.set(list[i].id, list[i - 1].id);
+      if (i < list.length - 1) nextOf.set(list[i].id, list[i + 1].id);
+    }
+  }
+  return entries.map((e) => ({
+    params: { id: e.id },
+    props: {
+      entry: e,
+      prevId: prevOf.get(e.id) || null,
+      nextId: nextOf.get(e.id) || null,
+    },
+  }));
+}
+
+const { entry, prevId, nextId } = Astro.props as { entry: Entry; prevId: string | null; nextId: string | null };
+const entries = getEntries();
+const prev = prevId ? entries.find((e) => e.id === prevId) : null;
+const next = nextId ? entries.find((e) => e.id === nextId) : null;
+const ch = letterOf(entry);
+
+// Senses: kalau lebih dari satu, tampilkan bernomor dengan angka di depan teks dirapikan
+const multiple = entry.senses.length > 1;
+const senses = entry.senses.map((s) => ({
+  n: s.n,
+  text: String(s.text || '').replace(new RegExp(`^\\s*${s.n}[.)]?\\s*`), '').trim() || String(s.text || '').trim(),
+}));
+const hasDef = Boolean((entry.text || '').trim());
+
+const description = `${entry.lemma}${entry.homonym ? ' ' + entry.homonym : ''}${entry.pos ? ` (${entry.pos})` : ''}: ${truncate(entry.text || 'lema Kamus Bahasa Jawa Banyumasan–Indonesia', 140)}`;
+
+const title = `${entry.lemma}${entry.homonym ? ' ' + entry.homonym : ''}`;
+const common = new Set(['n', 'v', 'a', 'adv', 'p', 'pron', 'num', 'konj', 'ket', 'krm', 'ew']);
+---
+
+<Base title={title} description={description} page="lema">
+  <article class="wrap page" style="max-width:820px">
+    <p class="breadcrumb">
+      <a href={href('')}>Beranda</a> › <a href={href(`kamus/${ch.toLowerCase()}/`)}>Huruf {ch}</a> › {entry.lemma}
+    </p>
+
+    <div class="lemma-head">
+      <h1>{entry.lemma}</h1>
+      {entry.homonym && <span class="hom-big">{entry.homonym}</span>}
+    </div>
+
+    <div class="lemma-meta">
+      {entry.pos && <span class="pos-tag">{entry.pos}</span>}
+      {entry.alternates.length > 0 && (
+        <span class="alts">Varian: <b>{entry.alternates.join(', ')}</b></span>
+      )}
+      {entry.printed_page != null && <span>Hal. cetak {entry.printed_page}{entry.column ? ` · kolom ${entry.column}` : ''}</span>}
+      {entry.pdf_page != null && <span>PDF hal. {entry.pdf_page}</span>}
+      {entry.pos && !common.has(entry.pos) && <span class="small muted">kelas kata: {entry.pos}</span>}
+    </div>
+
+    <div class="card">
+      {hasDef ? (
+        multiple ? (
+          <ol class="defs plain">
+            {senses.map((s) => (
+              <li><span class="num">{s.n}.</span><span class="body">{s.text}</span></li>
+            ))}
+          </ol>
+        ) : (
+          <div class="body" style="font-size:1.08rem">{entry.text}</div>
+        )
+      ) : (
+        <p class="muted" style="margin:0">(belum ada definisi pada data hasil OCR)</p>
+      )}
+
+      {entry.subentries.length > 0 && (
+        <section class="subs">
+          <h2>Sublema ({entry.subentries.length})</h2>
+          <ul>
+            {entry.subentries.map((s) => (
+              <li>
+                <span class="sub-lemma">{s.lemma}</span>
+                {s.pos && <span class="pos-tag" style="margin-left:.35rem">{s.pos}</span>}
+                {s.text && <span class="sub-def"> — {s.text}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+
+    <p class="small muted" style="margin-top:1rem">
+      Sumber: <em>Kamus Bahasa Jawa Banyumasan–Indonesia</em>, Balai Bahasa Provinsi Jawa Tengah (2015), hlm. {entry.printed_page ?? '—'}.
+      Data hasil OCR; <a href={href('tentang/')}>ada kemungkinan salah baca</a>.
+    </p>
+
+    <div class="pager">
+      {prev ? (
+        <a href={href(`lema/${prev.id}/`)}><span class="dir">← Sebelumnya</span>{prev.lemma}{prev.homonym ? ` ${prev.homonym}` : ''}</a>
+      ) : <span />}
+      {next ? (
+        <a class="next" href={href(`lema/${next.id}/`)}><span class="dir">Berikutnya →</span>{next.lemma}{next.homonym ? ` ${next.homonym}` : ''}</a>
+      ) : <span />}
+    </div>
+  </article>
+</Base>

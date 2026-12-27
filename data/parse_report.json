@@ -1,0 +1,2744 @@
+{
+ "pages": 489,
+ "columns": 976,
+ "heads": 10694,
+ "subs": 4012,
+ "cont_lines": 18348,
+ "head_without_pos": [
+  {
+   "pdf": 38,
+   "col": "L",
+   "line": "A,aIn 1 huruf pertama abjad"
+  },
+  {
+   "pdf": 38,
+   "col": "L",
+   "line": "an 1 bentuk terikat jawa"
+  },
+  {
+   "pdf": 41,
+   "col": "R",
+   "line": "adhin > adhék"
+  },
+  {
+   "pdf": 42,
+   "col": "L",
+   "line": "adon1 » adu"
+  },
+  {
+   "pdf": 43,
+   "col": "L",
+   "line": "apet-agetv > ogat-agét"
+  },
+  {
+   "pdf": 43,
+   "col": "R",
+   "line": "ahii da pandai, terampil."
+  },
+  {
+   "pdf": 44,
+   "col": "R",
+   "line": "ajokv > aju"
+  },
+  {
+   "pdf": 46,
+   "col": "L",
+   "line": "alangIn 1 sesuatu yg melintang:"
+  },
+  {
+   "pdf": 46,
+   "col": "R",
+   "line": "aa ."
+  },
+  {
+   "pdf": 46,
+   "col": "R",
+   "line": "alat II hn ilmu nahwu dan sharaf"
+  },
+  {
+   "pdf": 48,
+   "col": "L",
+   "line": "alun-alun » lapangan di depan"
+  },
+  {
+   "pdf": 48,
+   "col": "L",
+   "line": "aluwung > luwung"
+  },
+  {
+   "pdf": 50,
+   "col": "R",
+   "line": "améd di"
+  },
+  {
+   "pdf": 50,
+   "col": "R",
+   "line": "amel-amel, ngamel-amel"
+  },
+  {
+   "pdf": 53,
+   "col": "R",
+   "line": "ampyang 7 rengginang,"
+  },
+  {
+   "pdf": 53,
+   "col": "R",
+   "line": "amuk-amuk, ngamuk-amuk"
+  },
+  {
+   "pdf": 53,
+   "col": "R",
+   "line": "amun, ngamuh-amun"
+  },
+  {
+   "pdf": 56,
+   "col": "R",
+   "line": "andhak-undhuk, andhak-"
+  },
+  {
+   "pdf": 56,
+   "col": "R",
+   "line": "andhan-andhan, ngandhan-"
+  },
+  {
+   "pdf": 58,
+   "col": "L",
+   "line": "anggah-ungguh on susila"
+  },
+  {
+   "pdf": 59,
+   "col": "R",
+   "line": "angingp > ning"
+  },
+  {
+   "pdf": 60,
+   "col": "L",
+   "line": "angleng, ngangleng vtercenung"
+  },
+  {
+   "pdf": 60,
+   "col": "R",
+   "line": "angotan selagi mau"
+  },
+  {
+   "pdf": 61,
+   "col": "L",
+   "line": "angrota1 resah, 2 terharu"
+  },
+  {
+   "pdf": 61,
+   "col": "L",
+   "line": "aneng > neng"
+  },
+  {
+   "pdf": 63,
+   "col": "L",
+   "line": "anyang-onyong, anyang-"
+  },
+  {
+   "pdf": 63,
+   "col": "L",
+   "line": "anyed-anyed, nganyed-"
+  },
+  {
+   "pdf": 65,
+   "col": "L",
+   "line": "apon-apon nf tumbuhan gulma."
+  },
+  {
+   "pdf": 65,
+   "col": "L",
+   "line": "ara-ara padang penggembalaan,"
+  },
+  {
+   "pdf": 67,
+   "col": "L",
+   "line": "asem II sialan (ttg kata"
+  },
+  {
+   "pdf": 68,
+   "col": "L",
+   "line": "asta I > tangan"
+  },
+  {
+   "pdf": 68,
+   "col": "L",
+   "line": "asta III > jabat"
+  },
+  {
+   "pdf": 70,
+   "col": "R",
+   "line": "awutady > awud"
+  },
+  {
+   "pdf": 70,
+   "col": "R",
+   "line": "ayag-ayeg I, ngayag-ayeg"
+  },
+  {
+   "pdf": 71,
+   "col": "R",
+   "line": "ayu @ cantik, menawan."
+  },
+  {
+   "pdf": 72,
+   "col": "L",
+   "line": "babak I 2 luka pd lidah krn air"
+  },
+  {
+   "pdf": 72,
+   "col": "L",
+   "line": "babakll n1 bagian besar dl suatu"
+  },
+  {
+   "pdf": 76,
+   "col": "L",
+   "line": "bajul » 1 buaya. binatang"
+  },
+  {
+   "pdf": 77,
+   "col": "L",
+   "line": "baki w nampan, dulang"
+  },
+  {
+   "pdf": 78,
+   "col": "R",
+   "line": "balong 2 kolam tempat"
+  },
+  {
+   "pdf": 79,
+   "col": "R",
+   "line": "bandang vtersesat"
+  },
+  {
+   "pdf": 82,
+   "col": "L",
+   "line": "bangsa 1 kelompok"
+  },
+  {
+   "pdf": 83,
+   "col": "R",
+   "line": "barang II, ki kemaluan."
+  },
+  {
+   "pdf": 84,
+   "col": "R",
+   "line": "batulIn > watu"
+  },
+  {
+   "pdf": 85,
+   "col": "L",
+   "line": "bawén 7 nama jenis pisang"
+  },
+  {
+   "pdf": 86,
+   "col": "R",
+   "line": "batn > bet!"
+  },
+  {
+   "pdf": 88,
+   "col": "R",
+   "line": "bedhor » belalang padi"
+  },
+  {
+   "pdf": 89,
+   "col": "R",
+   "line": "bekayun > yu"
+  },
+  {
+   "pdf": 90,
+   "col": "L",
+   "line": "bekem vgenggam,"
+  },
+  {
+   "pdf": 91,
+   "col": "R",
+   "line": "bélok vberbelok, putarhaluan"
+  },
+  {
+   "pdf": 92,
+   "col": "L",
+   "line": "bendho » golok, parang"
+  },
+  {
+   "pdf": 93,
+   "col": "L",
+   "line": "pening njernih,"
+  },
+  {
+   "pdf": 93,
+   "col": "R",
+   "line": "benter (krm)a > panas"
+  },
+  {
+   "pdf": 93,
+   "col": "R",
+   "line": "benthulang, benth"
+  },
+  {
+   "pdf": 94,
+   "col": "R",
+   "line": "beritn > berik"
+  },
+  {
+   "pdf": 95,
+   "col": "L",
+   "line": "bésék » peti anyaman bambu"
+  },
+  {
+   "pdf": 95,
+   "col": "R",
+   "line": "betIn bekas"
+  },
+  {
+   "pdf": 95,
+   "col": "R",
+   "line": "bethithil, mbethithil"
+  },
+  {
+   "pdf": 96,
+   "col": "L",
+   "line": "bethur, mbethur da keras"
+  },
+  {
+   "pdf": 98,
+   "col": "L",
+   "line": "bis I 7 bus. nunggang —. naik bus"
+  },
+  {
+   "pdf": 98,
+   "col": "L",
+   "line": "bisono » umbi anakan talas"
+  },
+  {
+   "pdf": 98,
+   "col": "L",
+   "line": "bithi vtempeleng:"
+  },
+  {
+   "pdf": 100,
+   "col": "R",
+   "line": "blekak-blekuk » suara langkah"
+  },
+  {
+   "pdf": 101,
+   "col": "R",
+   "line": "biethak » suara bambu atau"
+  },
+  {
+   "pdf": 102,
+   "col": "L",
+   "line": "blikn > blég"
+  },
+  {
+   "pdf": 102,
+   "col": "R",
+   "line": "blongIn kaleng wadah makanan"
+  },
+  {
+   "pdf": 103,
+   "col": "R",
+   "line": "btudhus » terobos;"
+  },
+  {
+   "pdf": 103,
+   "col": "R",
+   "line": "blukang » pelepah daun kelapa"
+  },
+  {
+   "pdf": 104,
+   "col": "L",
+   "line": "bodhornbadutdlm pertunjukan"
+  },
+  {
+   "pdf": 105,
+   "col": "L",
+   "line": "bolong 7 berlubang, berongga"
+  },
+  {
+   "pdf": 105,
+   "col": "R",
+   "line": "bonang I hn bagian perangkat"
+  },
+  {
+   "pdf": 105,
+   "col": "R",
+   "line": "bondhol » burung pipit bondol,"
+  },
+  {
+   "pdf": 105,
+   "col": "R",
+   "line": "bondhot » ikatan besar. tali --"
+  },
+  {
+   "pdf": 106,
+   "col": "L",
+   "line": "bongkar v1 mengosongkan (ttg"
+  },
+  {
+   "pdf": 109,
+   "col": "L",
+   "line": "brayatnanak cucu, seketurunan,"
+  },
+  {
+   "pdf": 109,
+   "col": "R",
+   "line": "bregn » brek"
+  },
+  {
+   "pdf": 109,
+   "col": "R",
+   "line": "bregas «a gagah, perkasa,"
+  },
+  {
+   "pdf": 110,
+   "col": "L",
+   "line": "brembeng, mbrembeng"
+  },
+  {
+   "pdf": 110,
+   "col": "L",
+   "line": "brengkunung, mbrengkunung"
+  },
+  {
+   "pdf": 112,
+   "col": "L",
+   "line": "brukuta banyak dan bermacam-"
+  },
+  {
+   "pdf": 113,
+   "col": "L",
+   "line": "buekn > buwek"
+  },
+  {
+   "pdf": 113,
+   "col": "L",
+   "line": "bujig @ acak-acakan (ttg"
+  },
+  {
+   "pdf": 114,
+   "col": "R",
+   "line": "bundhet @ kusut. bolah -"
+  },
+  {
+   "pdf": 115,
+   "col": "R",
+   "line": "burusn rempah sejenis lengkuas"
+  },
+  {
+   "pdf": 116,
+   "col": "R",
+   "line": "butul II vharu"
+  },
+  {
+   "pdf": 116,
+   "col": "R",
+   "line": "byanganane nh kata-kata"
+  },
+  {
+   "pdf": 117,
+   "col": "L",
+   "line": "cabol minger » guna-guna,"
+  },
+  {
+   "pdf": 118,
+   "col": "L",
+   "line": "cah vawur,"
+  },
+  {
+   "pdf": 119,
+   "col": "L",
+   "line": "camat-comotysuka mengambil,"
+  },
+  {
+   "pdf": 119,
+   "col": "R",
+   "line": "candu I njelaga rokok:"
+  },
+  {
+   "pdf": 119,
+   "col": "R",
+   "line": "cangking vjinjing:"
+  },
+  {
+   "pdf": 120,
+   "col": "L",
+   "line": "canthing » pena utk membatik."
+  },
+  {
+   "pdf": 120,
+   "col": "R",
+   "line": "cascus 4 mulut usil"
+  },
+  {
+   "pdf": 122,
+   "col": "L",
+   "line": "cecer vincar,"
+  },
+  {
+   "pdf": 123,
+   "col": "L",
+   "line": "cém wv katakan, bicaralah,"
+  },
+  {
+   "pdf": 124,
+   "col": "L",
+   "line": "cengkag-cengkug oa giat"
+  },
+  {
+   "pdf": 125,
+   "col": "L",
+   "line": "cépétn topeng, badut bertopeng"
+  },
+  {
+   "pdf": 127,
+   "col": "L",
+   "line": "cipling « kurus dan kecil: bocah"
+  },
+  {
+   "pdf": 128,
+   "col": "R",
+   "line": "coban ujian,"
+  },
+  {
+   "pdf": 130,
+   "col": "R",
+   "line": "congok II, mencongok,"
+  },
+  {
+   "pdf": 132,
+   "col": "L",
+   "line": "crecela > trecel"
+  },
+  {
+   "pdf": 132,
+   "col": "R",
+   "line": "crotp 1 letupan air 2 p kata seru"
+  },
+  {
+   "pdf": 133,
+   "col": "L",
+   "line": "cucut 7 nama ikan laut, Isurus"
+  },
+  {
+   "pdf": 133,
+   "col": "R",
+   "line": "cuka tiap, demi. — siji. Satu demi"
+  },
+  {
+   "pdf": 134,
+   "col": "L",
+   "line": "cupar @ kikir, pelit"
+  },
+  {
+   "pdf": 136,
+   "col": "R",
+   "line": "dandan I da berdandan,"
+  },
+  {
+   "pdf": 136,
+   "col": "R",
+   "line": "dang vtanak"
+  },
+  {
+   "pdf": 137,
+   "col": "R",
+   "line": "debugn > deblug"
+  },
+  {
+   "pdf": 138,
+   "col": "L",
+   "line": "deler, ndeler 2 > delép"
+  },
+  {
+   "pdf": 139,
+   "col": "L",
+   "line": "dhag, dhag-dhug 4 sulit"
+  },
+  {
+   "pdf": 140,
+   "col": "L",
+   "line": "dhangkrak v__ teronggok,"
+  },
+  {
+   "pdf": 140,
+   "col": "R",
+   "line": "dhangsak, kedhangsakan"
+  },
+  {
+   "pdf": 141,
+   "col": "L",
+   "line": "oe Jawa Banyumasan - Indon"
+  },
+  {
+   "pdf": 141,
+   "col": "R",
+   "line": "dhegn debar;"
+  },
+  {
+   "pdf": 141,
+   "col": "R",
+   "line": "asia Lina"
+  },
+  {
+   "pdf": 142,
+   "col": "L",
+   "line": "dheleg II nh batu cadas yg"
+  },
+  {
+   "pdf": 142,
+   "col": "R",
+   "line": "dh€ngp kata seru utk tunjukkan:"
+  },
+  {
+   "pdf": 142,
+   "col": "R",
+   "line": "dhengat, — dhengat-dhengut"
+  },
+  {
+   "pdf": 143,
+   "col": "L",
+   "line": "dhéngkréng, ngedhéngkréng"
+  },
+  {
+   "pdf": 143,
+   "col": "L",
+   "line": "Kamus Rahasa Jawa Banvumasan - Indon:"
+  },
+  {
+   "pdf": 143,
+   "col": "R",
+   "line": "asia uda"
+  },
+  {
+   "pdf": 144,
+   "col": "L",
+   "line": "dhingkluk, ndhingkluk"
+  },
+  {
+   "pdf": 145,
+   "col": "R",
+   "line": "dhong II, dhongé, dhongén -"
+  },
+  {
+   "pdf": 146,
+   "col": "L",
+   "line": "dhoprok, ndhoprok,"
+  },
+  {
+   "pdf": 147,
+   "col": "L",
+   "line": "dhungkrung, ngedhungkrung"
+  },
+  {
+   "pdf": 147,
+   "col": "R",
+   "line": "dhut » suara kentut"
+  },
+  {
+   "pdf": 147,
+   "col": "R",
+   "line": "dikep, ndikep vtubruk, tangkap"
+  },
+  {
+   "pdf": 148,
+   "col": "L",
+   "line": "dlaham-dlohom «a bengong,"
+  },
+  {
+   "pdf": 148,
+   "col": "L",
+   "line": "dl€nger, ndléléngér,"
+  },
+  {
+   "pdf": 149,
+   "col": "L",
+   "line": "dogang-dagéng, dogang-"
+  },
+  {
+   "pdf": 149,
+   "col": "L",
+   "line": "dogonga kecewa krn rugi. Lunga"
+  },
+  {
+   "pdf": 149,
+   "col": "R",
+   "line": "dondom +v jahit;"
+  },
+  {
+   "pdf": 155,
+   "col": "L",
+   "line": "éflég-éwér, éjlég-éyér iv"
+  },
+  {
+   "pdf": 155,
+   "col": "R",
+   "line": "élég vusik,"
+  },
+  {
+   "pdf": 155,
+   "col": "R",
+   "line": "elon 5 lo"
+  },
+  {
+   "pdf": 156,
+   "col": "R",
+   "line": "émbél, émbél-émbél = an"
+  },
+  {
+   "pdf": 157,
+   "col": "R",
+   "line": "emongI 5 emoh"
+  },
+  {
+   "pdf": 157,
+   "col": "R",
+   "line": "emong II vasuh:"
+  },
+  {
+   "pdf": 158,
+   "col": "R",
+   "line": "emuh @ manja,"
+  },
+  {
+   "pdf": 162,
+   "col": "L",
+   "line": "ereng II vrintih:"
+  },
+  {
+   "pdf": 164,
+   "col": "L",
+   "line": "gan aksara ke-17 dl alfabet Jawa"
+  },
+  {
+   "pdf": 165,
+   "col": "L",
+   "line": "gablegI, nggableg vmenumpuk."
+  },
+  {
+   "pdf": 165,
+   "col": "L",
+   "line": "gabuga 1 tak berisi, mandul (ttg"
+  },
+  {
+   "pdf": 165,
+   "col": "L",
+   "line": "gabus » gabus, bahan yg sangat"
+  },
+  {
+   "pdf": 165,
+   "col": "R",
+   "line": "gadhang, degadhang-gadhang"
+  },
+  {
+   "pdf": 166,
+   "col": "R",
+   "line": "galb, gaiban kejutan,"
+  },
+  {
+   "pdf": 167,
+   "col": "L",
+   "line": "gajul Iv tendang. Kepéngin tek --"
+  },
+  {
+   "pdf": 167,
+   "col": "R",
+   "line": "gambléh, nggambléh,"
+  },
+  {
+   "pdf": 167,
+   "col": "R",
+   "line": "gamblik » batas pinggir:"
+  },
+  {
+   "pdf": 169,
+   "col": "R",
+   "line": "gandhXon nh permainan"
+  },
+  {
+   "pdf": 172,
+   "col": "L",
+   "line": "garing, garingan @ kering."
+  },
+  {
+   "pdf": 173,
+   "col": "L",
+   "line": "gasirIn > gangsir"
+  },
+  {
+   "pdf": 174,
+   "col": "L",
+   "line": "gayar-goyor 2 -> gleyar-gleyor"
+  },
+  {
+   "pdf": 174,
+   "col": "L",
+   "line": "gayatn selang waktu. ora -- suwé"
+  },
+  {
+   "pdf": 174,
+   "col": "R",
+   "line": "gebah vusir:"
+  },
+  {
+   "pdf": 175,
+   "col": "L",
+   "line": "geblogv banting, hempas;"
+  },
+  {
+   "pdf": 176,
+   "col": "R",
+   "line": "gedhagar-dhagar @ tergesa-"
+  },
+  {
+   "pdf": 177,
+   "col": "L",
+   "line": "gedhegané nkehendak, inisiatif."
+  },
+  {
+   "pdf": 177,
+   "col": "L",
+   "line": "gedhindhang » katak pohon"
+  },
+  {
+   "pdf": 178,
+   "col": "L",
+   "line": "gegern -> gigir, igir"
+  },
+  {
+   "pdf": 179,
+   "col": "R",
+   "line": "gembar-gembor, nggembar-"
+  },
+  {
+   "pdf": 180,
+   "col": "R",
+   "line": "gemi @ hemat. Uripé -- mulané"
+  },
+  {
+   "pdf": 180,
+   "col": "R",
+   "line": "Bempil pecah sedikit di bagian"
+  },
+  {
+   "pdf": 182,
+   "col": "R",
+   "line": "gentayangan a_ Iimbung"
+  },
+  {
+   "pdf": 182,
+   "col": "R",
+   "line": "Gentholetn tokoh lucu dl pentas"
+  },
+  {
+   "pdf": 186,
+   "col": "L",
+   "line": "géyang-géyang, géyang-"
+  },
+  {
+   "pdf": 187,
+   "col": "L",
+   "line": "gijil h buah zakar"
+  },
+  {
+   "pdf": 190,
+   "col": "L",
+   "line": "gléndhang, nggiéndhang"
+  },
+  {
+   "pdf": 190,
+   "col": "R",
+   "line": "giendhung, § gemlendhung"
+  },
+  {
+   "pdf": 192,
+   "col": "L",
+   "line": "globad-glabed v_hilir-mudik"
+  },
+  {
+   "pdf": 194,
+   "col": "R",
+   "line": "gombrang, nggombrang"
+  },
+  {
+   "pdf": 195,
+   "col": "L",
+   "line": "gondhang Injakun"
+  },
+  {
+   "pdf": 197,
+   "col": "L",
+   "line": "oe on dangkal dan deras"
+  },
+  {
+   "pdf": 197,
+   "col": "L",
+   "line": "gramb srereka-reka, Dnggrami Se mbayangiean,"
+  },
+  {
+   "pdf": 197,
+   "col": "R",
+   "line": "grayah-gruyuh v_ kesana-"
+  },
+  {
+   "pdf": 198,
+   "col": "L",
+   "line": "grengseng, gemrengseng 1"
+  },
+  {
+   "pdf": 198,
+   "col": "L",
+   "line": "grespkataseru utk menggunting"
+  },
+  {
+   "pdf": 198,
+   "col": "R",
+   "line": "erinjel, nggrinjel @ terasa"
+  },
+  {
+   "pdf": 199,
+   "col": "L",
+   "line": "gropyok, nggropyok =v"
+  },
+  {
+   "pdf": 202,
+   "col": "R",
+   "line": "gusah, nggusah - gurah |"
+  },
+  {
+   "pdf": 202,
+   "col": "R",
+   "line": "sk gigi,"
+  },
+  {
+   "pdf": 203,
+   "col": "R",
+   "line": "guyu nh tawa,"
+  },
+  {
+   "pdf": 204,
+   "col": "L",
+   "line": "in akhiran. benahi simpanlah!"
+  },
+  {
+   "pdf": 204,
+   "col": "R",
+   "line": "héln > héd"
+  },
+  {
+   "pdf": 204,
+   "col": "R",
+   "line": "Ibarat, ibaraté » misal, seperti,"
+  },
+  {
+   "pdf": 205,
+   "col": "R",
+   "line": "ider vjualan keliling:"
+  },
+  {
+   "pdf": 205,
+   "col": "R",
+   "line": "idin I > idi"
+  },
+  {
+   "pdf": 207,
+   "col": "R",
+   "line": "ilil valir,"
+  },
+  {
+   "pdf": 207,
+   "col": "R",
+   "line": "ilir hn kipas besar dr anyaman"
+  },
+  {
+   "pdf": 208,
+   "col": "R",
+   "line": "iming-iming » tawaran hadiah:"
+  },
+  {
+   "pdf": 211,
+   "col": "L",
+   "line": "ingon-ingon 1n hewan piaraan."
+  },
+  {
+   "pdf": 212,
+   "col": "L",
+   "line": "tp€nipar. Keprenah --. Terbilang"
+  },
+  {
+   "pdf": 214,
+   "col": "L",
+   "line": "jan huruf ke-13 alfabet Jawa"
+  },
+  {
+   "pdf": 214,
+   "col": "R",
+   "line": "iyan- ya"
+  },
+  {
+   "pdf": 214,
+   "col": "R",
+   "line": "iying-iyingen » kurus menahun:"
+  },
+  {
+   "pdf": 216,
+   "col": "L",
+   "line": "jagong v1 duduk: 2 menghadiri"
+  },
+  {
+   "pdf": 217,
+   "col": "L",
+   "line": "Jalu I 7 lelaki. -- éstri. lelaki-"
+  },
+  {
+   "pdf": 220,
+   "col": "L",
+   "line": "jatn > bet!"
+  },
+  {
+   "pdf": 221,
+   "col": "R",
+   "line": "jedhor, njedbor > jebir"
+  },
+  {
+   "pdf": 222,
+   "col": "L",
+   "line": "jegér > jedher"
+  },
+  {
+   "pdf": 222,
+   "col": "L",
+   "line": "jegjegv > jaglag"
+  },
+  {
+   "pdf": 223,
+   "col": "R",
+   "line": "jemblung I > jembluk"
+  },
+  {
+   "pdf": 225,
+   "col": "L",
+   "line": "jengking, — njengking =v"
+  },
+  {
+   "pdf": 226,
+   "col": "L",
+   "line": "jewowok a= rambut awut-"
+  },
+  {
+   "pdf": 226,
+   "col": "R",
+   "line": "jimn => jin"
+  },
+  {
+   "pdf": 227,
+   "col": "L",
+   "line": "jinab II vzina (Ar), berzina"
+  },
+  {
+   "pdf": 230,
+   "col": "R",
+   "line": "jukuh > jukun"
+  },
+  {
+   "pdf": 231,
+   "col": "L",
+   "line": "jumut => jikot"
+  },
+  {
+   "pdf": 231,
+   "col": "L",
+   "line": "jundhil -> jundhal"
+  },
+  {
+   "pdf": 231,
+   "col": "L",
+   "line": "jungkatn sisir, alat perata tanah"
+  },
+  {
+   "pdf": 231,
+   "col": "R",
+   "line": "jungkung -> jungkrung"
+  },
+  {
+   "pdf": 232,
+   "col": "R",
+   "line": "juwara njuara"
+  },
+  {
+   "pdf": 232,
+   "col": "R",
+   "line": "juwin > gésék"
+  },
+  {
+   "pdf": 233,
+   "col": "R",
+   "line": "kacrat-kicrit > kacar-kicir"
+  },
+  {
+   "pdf": 233,
+   "col": "R",
+   "line": "kacung » jongos"
+  },
+  {
+   "pdf": 234,
+   "col": "L",
+   "line": "kadhung > kelajug"
+  },
+  {
+   "pdf": 234,
+   "col": "L",
+   "line": "kait -> kawit"
+  },
+  {
+   "pdf": 235,
+   "col": "R",
+   "line": "kalasan, kalas-kalasvakhirnya,"
+  },
+  {
+   "pdf": 236,
+   "col": "L",
+   "line": "kalis g lepas, pisah, tak bisa"
+  },
+  {
+   "pdf": 236,
+   "col": "R",
+   "line": "kamah-kimih @ makan tdk"
+  },
+  {
+   "pdf": 239,
+   "col": "L",
+   "line": "kanjat I @ memadai, lumayan,"
+  },
+  {
+   "pdf": 239,
+   "col": "L",
+   "line": "kanon » meriam"
+  },
+  {
+   "pdf": 240,
+   "col": "L",
+   "line": "koor > kaong"
+  },
+  {
+   "pdf": 240,
+   "col": "L",
+   "line": "kapitv terjepit, himpit, di antara,"
+  },
+  {
+   "pdf": 241,
+   "col": "R",
+   "line": "karung » kantung besar terbuat"
+  },
+  {
+   "pdf": 242,
+   "col": "L",
+   "line": "kasar I > kasap"
+  },
+  {
+   "pdf": 242,
+   "col": "R",
+   "line": "kathir » ujung kulup, semacam"
+  },
+  {
+   "pdf": 242,
+   "col": "R",
+   "line": "katog > katug"
+  },
+  {
+   "pdf": 245,
+   "col": "L",
+   "line": "kebyok > kabyok"
+  },
+  {
+   "pdf": 246,
+   "col": "R",
+   "line": "kedhungkrungan vmerangkak-"
+  },
+  {
+   "pdf": 246,
+   "col": "R",
+   "line": "kekel vterpingkal-pingkal"
+  },
+  {
+   "pdf": 247,
+   "col": "R",
+   "line": "kelelep > kelep"
+  },
+  {
+   "pdf": 248,
+   "col": "R",
+   "line": "kemaha v\"sengaja. Ngapurané,"
+  },
+  {
+   "pdf": 249,
+   "col": "L",
+   "line": "kemayangan, begya"
+  },
+  {
+   "pdf": 249,
+   "col": "R",
+   "line": "kemeng » rasa pegal di lengan"
+  },
+  {
+   "pdf": 250,
+   "col": "L",
+   "line": "kemplang > kampleng"
+  },
+  {
+   "pdf": 250,
+   "col": "R",
+   "line": "kempleng a_ bulat penuh."
+  },
+  {
+   "pdf": 251,
+   "col": "L",
+   "line": "kemundhung > kemundhu"
+  },
+  {
+   "pdf": 252,
+   "col": "R",
+   "line": "kentbang II vjemur:"
+  },
+  {
+   "pdf": 253,
+   "col": "R",
+   "line": "kepang » jalinan ramput,"
+  },
+  {
+   "pdf": 254,
+   "col": "L",
+   "line": "kepisan rum 5 kapisan"
+  },
+  {
+   "pdf": 255,
+   "col": "L",
+   "line": "kepyakvkerahkan; ."
+  },
+  {
+   "pdf": 256,
+   "col": "L",
+   "line": "kerem » kurung,"
+  },
+  {
+   "pdf": 256,
+   "col": "L",
+   "line": "keret 7 kerat."
+  },
+  {
+   "pdf": 257,
+   "col": "R",
+   "line": "ketékéngan, ketékéng-tekeng"
+  },
+  {
+   "pdf": 258,
+   "col": "L",
+   "line": "kethap-kethap, kethap-kethip"
+  },
+  {
+   "pdf": 260,
+   "col": "R",
+   "line": "kileng-kileng tampak"
+  },
+  {
+   "pdf": 261,
+   "col": "R",
+   "line": "kisata » sat"
+  },
+  {
+   "pdf": 262,
+   "col": "L",
+   "line": "kiwan > kéwé"
+  },
+  {
+   "pdf": 263,
+   "col": "R",
+   "line": "klasad-klosod, klasad-klesed"
+  },
+  {
+   "pdf": 263,
+   "col": "R",
+   "line": "klebetn > kebet"
+  },
+  {
+   "pdf": 264,
+   "col": "L",
+   "line": "klebonvkerasukan, kemasukan."
+  },
+  {
+   "pdf": 264,
+   "col": "L",
+   "line": "klendhang, kemlendhang"
+  },
+  {
+   "pdf": 265,
+   "col": "R",
+   "line": "klewoh I » biji pohon karet"
+  },
+  {
+   "pdf": 266,
+   "col": "L",
+   "line": "kilwar-kliwer mondar-"
+  },
+  {
+   "pdf": 266,
+   "col": "L",
+   "line": "kliwery > klawer"
+  },
+  {
+   "pdf": 266,
+   "col": "R",
+   "line": "klon€ngann 1 bunyi-bunyian: 2"
+  },
+  {
+   "pdf": 266,
+   "col": "R",
+   "line": "klopota > blépot"
+  },
+  {
+   "pdf": 267,
+   "col": "R",
+   "line": "klungsu » biji asam"
+  },
+  {
+   "pdf": 272,
+   "col": "L",
+   "line": "kranjingan tergila-gila."
+  },
+  {
+   "pdf": 272,
+   "col": "L",
+   "line": "krasan @ betah. Mpéyan empun"
+  },
+  {
+   "pdf": 273,
+   "col": "R",
+   "line": "krokotIv > brakot"
+  },
+  {
+   "pdf": 273,
+   "col": "R",
+   "line": "kropyok Iv > gropyok"
+  },
+  {
+   "pdf": 274,
+   "col": "L",
+   "line": "krusak > krosak II"
+  },
+  {
+   "pdf": 274,
+   "col": "L",
+   "line": "krusu 7 keranjang tempat buah"
+  },
+  {
+   "pdf": 274,
+   "col": "R",
+   "line": "kubul » lubang pelepasan"
+  },
+  {
+   "pdf": 275,
+   "col": "L",
+   "line": "kudang vtimang,"
+  },
+  {
+   "pdf": 276,
+   "col": "L",
+   "line": "kulit » kulit"
+  },
+  {
+   "pdf": 276,
+   "col": "R",
+   "line": "kumprung 1, gunggung"
+  },
+  {
+   "pdf": 278,
+   "col": "L",
+   "line": "kuwungn > kluwung"
+  },
+  {
+   "pdf": 278,
+   "col": "L",
+   "line": "lan huruf ke-10 dl alfabet jawa"
+  },
+  {
+   "pdf": 279,
+   "col": "R",
+   "line": "lahn » la"
+  },
+  {
+   "pdf": 280,
+   "col": "R",
+   "line": "laku Injalan:"
+  },
+  {
+   "pdf": 282,
+   "col": "L",
+   "line": "lamuk » awan putih tipis"
+  },
+  {
+   "pdf": 282,
+   "col": "R",
+   "line": "landhak » binatang berduri"
+  },
+  {
+   "pdf": 283,
+   "col": "L",
+   "line": "langi, nglangi > langén"
+  },
+  {
+   "pdf": 283,
+   "col": "R",
+   "line": "langkung III, sake Jangkung >"
+  },
+  {
+   "pdf": 286,
+   "col": "L",
+   "line": "lanyah da lancar, terbiasa."
+  },
+  {
+   "pdf": 289,
+   "col": "L",
+   "line": "layang III, nglayang vmelayang:"
+  },
+  {
+   "pdf": 289,
+   "col": "L",
+   "line": "leb vrendam:"
+  },
+  {
+   "pdf": 289,
+   "col": "R",
+   "line": "lebet (krm)n DH jero"
+  },
+  {
+   "pdf": 290,
+   "col": "L",
+   "line": "leceka > leseh"
+  },
+  {
+   "pdf": 291,
+   "col": "R",
+   "line": "lebet (km)n Djero"
+  },
+  {
+   "pdf": 295,
+   "col": "R",
+   "line": "lenthu » alat pemukul"
+  },
+  {
+   "pdf": 298,
+   "col": "R",
+   "line": "limun » sejenis minuman"
+  },
+  {
+   "pdf": 300,
+   "col": "L",
+   "line": "Iisntali kekang (ttg kerbau,kuda)"
+  },
+  {
+   "pdf": 300,
+   "col": "R",
+   "line": "lonnamapohon sejenis beringin"
+  },
+  {
+   "pdf": 301,
+   "col": "L",
+   "line": "locoh, miocoh da luntur"
+  },
+  {
+   "pdf": 305,
+   "col": "L",
+   "line": "ludhes @ 1 rusak (ttg tanaman):"
+  },
+  {
+   "pdf": 306,
+   "col": "L",
+   "line": "lumping » kulit hewan. Wayang"
+  },
+  {
+   "pdf": 306,
+   "col": "R",
+   "line": "lunthang-lanthung vie >"
+  },
+  {
+   "pdf": 309,
+   "col": "L",
+   "line": "m on pergi ke/lokasi (bil"
+  },
+  {
+   "pdf": 309,
+   "col": "L",
+   "line": "Man huruf ke-16 dl alfabet Jaw"
+  },
+  {
+   "pdf": 309,
+   "col": "L",
+   "line": "mablah, mablah-mablah"
+  },
+  {
+   "pdf": 309,
+   "col": "L",
+   "line": "mablak 5 mablah"
+  },
+  {
+   "pdf": 309,
+   "col": "L",
+   "line": "mabokv1 mabuk: 2 mengamul"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "la sendiri."
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "In bagus Anaké ko dénéng --"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "ir, ayu? Anak kamu kok agak"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "a madon, maling, --, minum"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "la enak di perut"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "la siki apa &sih ana wong sing"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "is sarang burung gagak."
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "a madu nnektar, madu"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "n Rlambiné ko -- temen, rega"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "c- harga berapa?"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "n Inaksa (krm)n » kebo"
+  },
+  {
+   "pdf": 309,
+   "col": "R",
+   "line": "k tangan usil"
+  },
+  {
+   "pdf": 310,
+   "col": "L",
+   "line": "magrong, magrong-magrong"
+  },
+  {
+   "pdf": 313,
+   "col": "L",
+   "line": "mangkrak da terbengkalai."
+  },
+  {
+   "pdf": 316,
+   "col": "R",
+   "line": "mawud a_ berantakan. Si"
+  },
+  {
+   "pdf": 318,
+   "col": "L",
+   "line": "medhut Iv > dhun"
+  },
+  {
+   "pdf": 319,
+   "col": "R",
+   "line": "mel€rv1terbuka, tak tersentuh,"
+  },
+  {
+   "pdf": 321,
+   "col": "L",
+   "line": "mence€rn baru pertama berbuah"
+  },
+  {
+   "pdf": 325,
+   "col": "L",
+   "line": "meri » anak bebek"
+  },
+  {
+   "pdf": 328,
+   "col": "R",
+   "line": "mleseky > mblesek"
+  },
+  {
+   "pdf": 330,
+   "col": "R",
+   "line": "montorn > motor"
+  },
+  {
+   "pdf": 331,
+   "col": "L",
+   "line": "moprol —a royal, suka"
+  },
+  {
+   "pdf": 331,
+   "col": "R",
+   "line": "mrewel ai lahap, Angger"
+  },
+  {
+   "pdf": 334,
+   "col": "R",
+   "line": "murus » diare, mencret"
+  },
+  {
+   "pdf": 334,
+   "col": "R",
+   "line": "mutv> mot"
+  },
+  {
+   "pdf": 335,
+   "col": "L",
+   "line": "Nan huruf ke dua dl alfabet Jawa"
+  },
+  {
+   "pdf": 335,
+   "col": "R",
+   "line": "nainp » nawin"
+  },
+  {
+   "pdf": 336,
+   "col": "L",
+   "line": "nangingp » ning"
+  },
+  {
+   "pdf": 337,
+   "col": "L",
+   "line": "neb vendap:"
+  },
+  {
+   "pdf": 337,
+   "col": "R",
+   "line": "nesu.v marah"
+  },
+  {
+   "pdf": 340,
+   "col": "L",
+   "line": "ngereng-ereng “v merintih."
+  },
+  {
+   "pdf": 341,
+   "col": "L",
+   "line": "nggop -> kanggo"
+  },
+  {
+   "pdf": 341,
+   "col": "R",
+   "line": "ngkon -> mengko"
+  },
+  {
+   "pdf": 345,
+   "col": "L",
+   "line": "anutan » tokoh yang diikuti"
+  },
+  {
+   "pdf": 346,
+   "col": "R",
+   "line": "g membakar kemenyan sampai"
+  },
+  {
+   "pdf": 347,
+   "col": "R",
+   "line": "oglang-oglong, oglang-agléng"
+  },
+  {
+   "pdf": 349,
+   "col": "R",
+   "line": "omong vucap,"
+  },
+  {
+   "pdf": 350,
+   "col": "L",
+   "line": "opakn sejenis kerupuk singkong"
+  },
+  {
+   "pdf": 350,
+   "col": "R",
+   "line": "oregv > orag"
+  },
+  {
+   "pdf": 352,
+   "col": "L",
+   "line": "Pal nhurufke-11 dl alfabet Jawa"
+  },
+  {
+   "pdf": 353,
+   "col": "R",
+   "line": "paés vrias;"
+  },
+  {
+   "pdf": 355,
+   "col": "L",
+   "line": "pala II » jenis rempah kulit"
+  },
+  {
+   "pdf": 355,
+   "col": "R",
+   "line": "palang I vrintang:"
+  },
+  {
+   "pdf": 355,
+   "col": "R",
+   "line": "palaran » salah satu irama lagu"
+  },
+  {
+   "pdf": 360,
+   "col": "R",
+   "line": "papat rum empat. ping — kali"
+  },
+  {
+   "pdf": 361,
+   "col": "R",
+   "line": "parak » bendungan,"
+  },
+  {
+   "pdf": 361,
+   "col": "R",
+   "line": "parem » bedak, param"
+  },
+  {
+   "pdf": 364,
+   "col": "L",
+   "line": "pathet II vjerat,"
+  },
+  {
+   "pdf": 365,
+   "col": "R",
+   "line": "pen pa"
+  },
+  {
+   "pdf": 365,
+   "col": "R",
+   "line": "pé vjemur;"
+  },
+  {
+   "pdf": 369,
+   "col": "R",
+   "line": "pé vjemur"
+  },
+  {
+   "pdf": 372,
+   "col": "R",
+   "line": "penggampé hn ruang di bawah"
+  },
+  {
+   "pdf": 373,
+   "col": "L",
+   "line": "pengkeruk, pating pengkeruk"
+  },
+  {
+   "pdf": 373,
+   "col": "R",
+   "line": "penglaris II nh transaksi"
+  },
+  {
+   "pdf": 377,
+   "col": "R",
+   "line": "pérot hn keriput pipi: kempong"
+  },
+  {
+   "pdf": 379,
+   "col": "L",
+   "line": "pethentheng, methentheng"
+  },
+  {
+   "pdf": 381,
+   "col": "L",
+   "line": "plong ca buta. Matang --,"
+  },
+  {
+   "pdf": 382,
+   "col": "L",
+   "line": "pipil, mipil | vmemipil jagung),"
+  },
+  {
+   "pdf": 382,
+   "col": "R",
+   "line": "pipit » kancing kawat baja"
+  },
+  {
+   "pdf": 383,
+   "col": "L",
+   "line": "Pit sepeda"
+  },
+  {
+   "pdf": 384,
+   "col": "R",
+   "line": "planga-plongo wa bingung,"
+  },
+  {
+   "pdf": 385,
+   "col": "L",
+   "line": "platar » tanah terbuka dan"
+  },
+  {
+   "pdf": 386,
+   "col": "L",
+   "line": "plengkung ada lengkung,"
+  },
+  {
+   "pdf": 386,
+   "col": "R",
+   "line": "plenthong II, mlenthong I"
+  },
+  {
+   "pdf": 387,
+   "col": "L",
+   "line": "plerekaredup, suram. Lampune"
+  },
+  {
+   "pdf": 389,
+   "col": "L",
+   "line": "pocongin > bujung"
+  },
+  {
+   "pdf": 389,
+   "col": "L",
+   "line": "pogota rajin. Amin goli nyambut"
+  },
+  {
+   "pdf": 390,
+   "col": "L",
+   "line": "poma I, poma rong poma atdk"
+  },
+  {
+   "pdf": 391,
+   "col": "L",
+   "line": "ponggawan » punggawa"
+  },
+  {
+   "pdf": 391,
+   "col": "L",
+   "line": "pongkor n= seruas bambu"
+  },
+  {
+   "pdf": 392,
+   "col": "L",
+   "line": "potn wadah tanaman bunga, pot"
+  },
+  {
+   "pdf": 393,
+   "col": "L",
+   "line": "powakn hilang sebagian rambut"
+  },
+  {
+   "pdf": 393,
+   "col": "R",
+   "line": "pracang, mracang » derep"
+  },
+  {
+   "pdf": 394,
+   "col": "L",
+   "line": "prantang-prantang 4 hari"
+  },
+  {
+   "pdf": 395,
+   "col": "L",
+   "line": "pregénggéng, mregénggéng"
+  },
+  {
+   "pdf": 396,
+   "col": "R",
+   "line": "pretapan > pertapa"
+  },
+  {
+   "pdf": 397,
+   "col": "R",
+   "line": "procot 7 > prekocot"
+  },
+  {
+   "pdf": 398,
+   "col": "L",
+   "line": "pucul 7 tak bertanduk (ttg"
+  },
+  {
+   "pdf": 398,
+   "col": "R",
+   "line": "pukIv » pokil."
+  },
+  {
+   "pdf": 400,
+   "col": "L",
+   "line": "puncritn > pencrit"
+  },
+  {
+   "pdf": 401,
+   "col": "L",
+   "line": "pupu II anak angkat"
+  },
+  {
+   "pdf": 401,
+   "col": "R",
+   "line": "pupus I hn pucuk tanaman,"
+  },
+  {
+   "pdf": 401,
+   "col": "R",
+   "line": "puput I » pusar bayi mengering."
+  },
+  {
+   "pdf": 401,
+   "col": "R",
+   "line": "puput II akhir, usai, tdk keluar"
+  },
+  {
+   "pdf": 403,
+   "col": "L",
+   "line": "ran huruf ke-4 dl alfabet Jawa"
+  },
+  {
+   "pdf": 403,
+   "col": "R",
+   "line": "radan-—) madan"
+  },
+  {
+   "pdf": 404,
+   "col": "R",
+   "line": "rajeg wn tanaman pagar,"
+  },
+  {
+   "pdf": 405,
+   "col": "L",
+   "line": "rakyat » warga masyarakat,"
+  },
+  {
+   "pdf": 405,
+   "col": "L",
+   "line": "ram I 7 tutup saji"
+  },
+  {
+   "pdf": 405,
+   "col": "L",
+   "line": "rambang II, ngrambang"
+  },
+  {
+   "pdf": 406,
+   "col": "R",
+   "line": "randha » janda: -- kabla janda,"
+  },
+  {
+   "pdf": 408,
+   "col": "L",
+   "line": "rapotn rapor"
+  },
+  {
+   "pdf": 410,
+   "col": "R",
+   "line": "regedn 5 belok"
+  },
+  {
+   "pdf": 411,
+   "col": "R",
+   "line": "remed yremas"
+  },
+  {
+   "pdf": 412,
+   "col": "R",
+   "line": "rendheng 7 musim hujan. Biasa,"
+  },
+  {
+   "pdf": 414,
+   "col": "R",
+   "line": "riadhah (Ar ) menahan diri"
+  },
+  {
+   "pdf": 415,
+   "col": "L",
+   "line": "Tihv H arih"
+  },
+  {
+   "pdf": 415,
+   "col": "L",
+   "line": "rikrika hemat. Angger kep€ngin"
+  },
+  {
+   "pdf": 415,
+   "col": "L",
+   "line": "rilaa> lila"
+  },
+  {
+   "pdf": 415,
+   "col": "R",
+   "line": "rindhik I @ pelan. Mlakuné —"
+  },
+  {
+   "pdf": 415,
+   "col": "R",
+   "line": "ringih-ringih @ runcing dan"
+  },
+  {
+   "pdf": 416,
+   "col": "L",
+   "line": "risih @ rasa tak nyaman,"
+  },
+  {
+   "pdf": 417,
+   "col": "L",
+   "line": "rogrogv > ragrag"
+  },
+  {
+   "pdf": 417,
+   "col": "L",
+   "line": "rok jenis pakaian perempuan:"
+  },
+  {
+   "pdf": 417,
+   "col": "R",
+   "line": "rombong II, rombongan"
+  },
+  {
+   "pdf": 418,
+   "col": "R",
+   "line": "rotong vpapah:"
+  },
+  {
+   "pdf": 418,
+   "col": "R",
+   "line": "rowak-rawék da compang-"
+  },
+  {
+   "pdf": 418,
+   "col": "R",
+   "line": "royo-royo 2 subur, ijo — hijau"
+  },
+  {
+   "pdf": 419,
+   "col": "R",
+   "line": "rujugn banyak potongan bambu"
+  },
+  {
+   "pdf": 420,
+   "col": "R",
+   "line": "rungseb da kacau, gaduh."
+  },
+  {
+   "pdf": 421,
+   "col": "L",
+   "line": "sa I huruf ke-8 alfabet Jawa"
+  },
+  {
+   "pdf": 421,
+   "col": "R",
+   "line": "sab, saban vtanak ulang"
+  },
+  {
+   "pdf": 425,
+   "col": "R",
+   "line": "samper vsambang:"
+  },
+  {
+   "pdf": 426,
+   "col": "R",
+   "line": "sandhet vjerat,"
+  },
+  {
+   "pdf": 428,
+   "col": "R",
+   "line": "sapetp 5 kawit"
+  },
+  {
+   "pdf": 431,
+   "col": "R",
+   "line": "sawah » tanah pertanian"
+  },
+  {
+   "pdf": 432,
+   "col": "R",
+   "line": "sayang perajin logam tembaga."
+  },
+  {
+   "pdf": 436,
+   "col": "R",
+   "line": "selek lv > sedhek"
+  },
+  {
+   "pdf": 436,
+   "col": "R",
+   "line": "selek II, keselek, kapiselek"
+  },
+  {
+   "pdf": 436,
+   "col": "R",
+   "line": "selilitn sisa makanan di sela gigi"
+  },
+  {
+   "pdf": 437,
+   "col": "L",
+   "line": "semanan > samana"
+  },
+  {
+   "pdf": 437,
+   "col": "R",
+   "line": "sembah » puja, salam kpd raja;"
+  },
+  {
+   "pdf": 439,
+   "col": "R",
+   "line": "sendlap-sendlup a_ keluar-"
+  },
+  {
+   "pdf": 440,
+   "col": "R",
+   "line": "séngéh vejek"
+  },
+  {
+   "pdf": 442,
+   "col": "R",
+   "line": "senurn - senar"
+  },
+  {
+   "pdf": 443,
+   "col": "R",
+   "line": "seprandéné 4 umpama,"
+  },
+  {
+   "pdf": 444,
+   "col": "R",
+   "line": "serod visap, sedot,"
+  },
+  {
+   "pdf": 444,
+   "col": "R",
+   "line": "serotv 5 serod"
+  },
+  {
+   "pdf": 445,
+   "col": "L",
+   "line": "setp > sreset"
+  },
+  {
+   "pdf": 445,
+   "col": "R",
+   "line": "sewergan > sewarga"
+  },
+  {
+   "pdf": 447,
+   "col": "L",
+   "line": "sikatan 7 nama burung, burung"
+  },
+  {
+   "pdf": 448,
+   "col": "R",
+   "line": "singkangvdorong;: ©. =. -:."
+  },
+  {
+   "pdf": 448,
+   "col": "R",
+   "line": "singkil nnamatumbuhan =:"
+  },
+  {
+   "pdf": 448,
+   "col": "R",
+   "line": "singsot vsiul, bersiul. Aja -- neng"
+  },
+  {
+   "pdf": 449,
+   "col": "L",
+   "line": "sira » sih"
+  },
+  {
+   "pdf": 449,
+   "col": "R",
+   "line": "sirepla > sidhem"
+  },
+  {
+   "pdf": 449,
+   "col": "R",
+   "line": "siru » sendok makan yg terbuat"
+  },
+  {
+   "pdf": 450,
+   "col": "L",
+   "line": "slyaa > sia"
+  },
+  {
+   "pdf": 450,
+   "col": "L",
+   "line": "siyasatn taktik, cara mengelabui"
+  },
+  {
+   "pdf": 450,
+   "col": "L",
+   "line": "sladhak-sludhuk, sladhak-"
+  },
+  {
+   "pdf": 450,
+   "col": "L",
+   "line": "sladhang, nyladhang =v"
+  },
+  {
+   "pdf": 450,
+   "col": "L",
+   "line": "slagrang, nylagrang on"
+  },
+  {
+   "pdf": 451,
+   "col": "R",
+   "line": "slempatn 5 sénthé"
+  },
+  {
+   "pdf": 451,
+   "col": "R",
+   "line": "slesep vsisip"
+  },
+  {
+   "pdf": 453,
+   "col": "R",
+   "line": "sokadv 5 cok"
+  },
+  {
+   "pdf": 453,
+   "col": "R",
+   "line": "songkokn > senik"
+  },
+  {
+   "pdf": 454,
+   "col": "L",
+   "line": "soré npetang hari, saat matahari"
+  },
+  {
+   "pdf": 454,
+   "col": "L",
+   "line": "sorok 7 tapisan utk mengangkat"
+  },
+  {
+   "pdf": 454,
+   "col": "R",
+   "line": "srabad-sribid, srabad-srebed"
+  },
+  {
+   "pdf": 454,
+   "col": "R",
+   "line": "srawan 5 sarwa"
+  },
+  {
+   "pdf": 455,
+   "col": "R",
+   "line": "srilikn > serilik"
+  },
+  {
+   "pdf": 455,
+   "col": "R",
+   "line": "srinthil II, semrinthil g lincah,"
+  },
+  {
+   "pdf": 456,
+   "col": "R",
+   "line": "Sruwuk, semruwuk vberdesau-"
+  },
+  {
+   "pdf": 456,
+   "col": "R",
+   "line": "sudhatv sobek den mencongkel;"
+  },
+  {
+   "pdf": 460,
+   "col": "R",
+   "line": "supitIn > sunat"
+  },
+  {
+   "pdf": 461,
+   "col": "L",
+   "line": "surun » siru"
+  },
+  {
+   "pdf": 461,
+   "col": "L",
+   "line": "surup I @ tenggelam matahari."
+  },
+  {
+   "pdf": 462,
+   "col": "L",
+   "line": "Tan huruf ke-7 alfabet Jawa."
+  },
+  {
+   "pdf": 464,
+   "col": "R",
+   "line": "taliln > talén"
+  },
+  {
+   "pdf": 464,
+   "col": "R",
+   "line": "talun » ladang di tengah"
+  },
+  {
+   "pdf": 465,
+   "col": "L",
+   "line": "tambar @ tawar, hilang"
+  },
+  {
+   "pdf": 465,
+   "col": "R",
+   "line": "tambuh @ pura-pura bertanya"
+  },
+  {
+   "pdf": 466,
+   "col": "L",
+   "line": "tamping » cangkul,"
+  },
+  {
+   "pdf": 468,
+   "col": "R",
+   "line": "tangkar Iv biak,"
+  },
+  {
+   "pdf": 470,
+   "col": "R",
+   "line": "tarang I vjerang,"
+  },
+  {
+   "pdf": 473,
+   "col": "L",
+   "line": "tegina » ésih"
+  },
+  {
+   "pdf": 478,
+   "col": "L",
+   "line": "tepak II, nepak, nepak slira"
+  },
+  {
+   "pdf": 480,
+   "col": "L",
+   "line": "thathitn kilat. Ujaré Kaki Dalang,"
+  },
+  {
+   "pdf": 482,
+   "col": "R",
+   "line": "thorn > dhor"
+  },
+  {
+   "pdf": 483,
+   "col": "L",
+   "line": "thukul v= mulai tumbuh,"
+  },
+  {
+   "pdf": 483,
+   "col": "R",
+   "line": "tiban II hn sasaran penyalahan,"
+  },
+  {
+   "pdf": 484,
+   "col": "L",
+   "line": "tigan (krm)n > endhog"
+  },
+  {
+   "pdf": 484,
+   "col": "R",
+   "line": "tim 7 nasi lembek, nasi tim"
+  },
+  {
+   "pdf": 485,
+   "col": "R",
+   "line": "tindhedaksan ntembusan surat"
+  },
+  {
+   "pdf": 486,
+   "col": "R",
+   "line": "tiris II vjerang utk tujuan angin-"
+  },
+  {
+   "pdf": 487,
+   "col": "R",
+   "line": "tiwas I @ celaka, meninggal."
+  },
+  {
+   "pdf": 489,
+   "col": "L",
+   "line": "tlindhes vlindas, gilas;"
+  },
+  {
+   "pdf": 489,
+   "col": "R",
+   "line": "toh II vtaruhan,"
+  },
+  {
+   "pdf": 489,
+   "col": "R",
+   "line": "toll pkan.iya --? iya kan?"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "kaca pd lampu minyak:"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "memasukkan cairan ke suatu"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "datang dr seberang."
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "benda lain:"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "atau benda lain"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "totol-totol » berbintik-bintik"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "atos, mulané kudu ~ nganggo"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "gejig. Tanahnya keras, maka"
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "harus ditembus dgn linggis."
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "Lampuné wis abang, aja ~."
+  },
+  {
+   "pdf": 490,
+   "col": "L",
+   "line": "Lampu sdh merah, jangan"
+  },
+  {
+   "pdf": 490,
+   "col": "R",
+   "line": "trajang vterjang:"
+  },
+  {
+   "pdf": 495,
+   "col": "R",
+   "line": "tunggak semi » nama yg"
+  },
+  {
+   "pdf": 496,
+   "col": "L",
+   "line": "tunggu v1 nanti,"
+  },
+  {
+   "pdf": 498,
+   "col": "L",
+   "line": "tutup » penutup, tdk buka. Kaya"
+  },
+  {
+   "pdf": 499,
+   "col": "L",
+   "line": "ubed-ubed » ikat-ikatan dgn"
+  },
+  {
+   "pdf": 499,
+   "col": "R",
+   "line": "e saya tumbuh rasa kasihan."
+  },
+  {
+   "pdf": 501,
+   "col": "L",
+   "line": "udheg I, udheg-udheg lateng"
+  },
+  {
+   "pdf": 501,
+   "col": "L",
+   "line": "udhu viur, sokong, andil. Inyong"
+  },
+  {
+   "pdf": 506,
+   "col": "L",
+   "line": "undha III hn > ambal"
+  },
+  {
+   "pdf": 507,
+   "col": "R",
+   "line": "untu 7 gigi: -- bledhég batu api"
+  },
+  {
+   "pdf": 508,
+   "col": "R",
+   "line": "urak I vusirj"
+  },
+  {
+   "pdf": 510,
+   "col": "L",
+   "line": "usuk » kaso bambu, kerangka"
+  },
+  {
+   "pdf": 510,
+   "col": "R",
+   "line": "usus-usus 7 pipa karet atau"
+  },
+  {
+   "pdf": 511,
+   "col": "L",
+   "line": "uthuk-ubrung, uthuk-ubyung"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "musik gamelan"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "buang air:"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "tasé Inyong ~ sremet Busyet,"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "tas saya dikencingi tikus."
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "clebek Minum kopi:"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "yup-uyup 8 jamu khusus"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "utk perempuan yg baru"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "yutn > buyut"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "menyanyikan tembang Jawa:"
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "angger ora gelem diwadani."
+  },
+  {
+   "pdf": 512,
+   "col": "R",
+   "line": "Jangan mencela bila tdk mau"
+  },
+  {
+   "pdf": 517,
+   "col": "R",
+   "line": "wayan -> wayah II"
+  },
+  {
+   "pdf": 517,
+   "col": "R",
+   "line": "wayang 1 wayang. -- purwa"
+  },
+  {
+   "pdf": 518,
+   "col": "L",
+   "line": "wedhar vpapar:"
+  },
+  {
+   "pdf": 518,
+   "col": "R",
+   "line": "wekv > weh"
+  },
+  {
+   "pdf": 519,
+   "col": "L",
+   "line": "welah » kayu pengayuh, dayung"
+  },
+  {
+   "pdf": 519,
+   "col": "L",
+   "line": "welek 7 tulah. kenang --. terkena"
+  },
+  {
+   "pdf": 522,
+   "col": "R",
+   "line": "wong » orang, manusia,"
+  },
+  {
+   "pdf": 523,
+   "col": "L",
+   "line": "wortel m 1 semen (portland"
+  },
+  {
+   "pdf": 523,
+   "col": "R",
+   "line": "wujud » bentuk, rupa, ujud,"
+  },
+  {
+   "pdf": 524,
+   "col": "L",
+   "line": "wulu Iv 5 wudu"
+  },
+  {
+   "pdf": 524,
+   "col": "R",
+   "line": "wusy > uwis"
+  },
+  {
+   "pdf": 524,
+   "col": "R",
+   "line": "wuwu 7 bubu. Bocah wadon"
+  },
+  {
+   "pdf": 525,
+   "col": "R",
+   "line": "yu, mbekayu » 1 panggilan utk"
+  }
+ ],
+ "orphan_lines": 2,
+ "empty_text_heads": [],
+ "pos_counts": {
+  "n": 4310,
+  "v": 2961,
+  "krm": 345,
+  "adv": 275,
+  "a": 1919,
+  "sn": 1,
+  "num": 60,
+  "p": 273,
+  "pron": 26
+ },
+ "pages_no_head": [],
+ "suspect_head_words": [],
+ "bl_fixes": 7,
+ "alpha_violations": 160,
+ "alpha_violation_sample": [
+  {
+   "idx": 472,
+   "prev": "enjetn",
+   "cur": "apus",
+   "pdf": 65
+  },
+  {
+   "idx": 1009,
+   "prev": "pening",
+   "cur": "benjét",
+   "pdf": 93
+  },
+  {
+   "idx": 1571,
+   "prev": "miber-mibur",
+   "cur": "burak",
+   "pdf": 115
+  },
+  {
+   "idx": 1782,
+   "prev": "eéngér",
+   "cur": "cengér",
+   "pdf": 123
+  },
+  {
+   "idx": 1871,
+   "prev": "elu",
+   "cur": "ciwék",
+   "pdf": 127
+  },
+  {
+   "idx": 2047,
+   "prev": "dadah",
+   "cur": "cuwik",
+   "pdf": 135
+  },
+  {
+   "idx": 2179,
+   "prev": "oe",
+   "cur": "dhébad",
+   "pdf": 141
+  },
+  {
+   "idx": 2192,
+   "prev": "dhekok",
+   "cur": "asia",
+   "pdf": 141
+  },
+  {
+   "idx": 2230,
+   "prev": "kamus",
+   "cur": "dhépak",
+   "pdf": 143
+  },
+  {
+   "idx": 2247,
+   "prev": "dhidhih",
+   "cur": "asia",
+   "pdf": 143
+  },
+  {
+   "idx": 2317,
+   "prev": "ndhungsak-ndhungsak",
+   "cur": "dhungsal",
+   "pdf": 147
+  },
+  {
+   "idx": 2454,
+   "prev": "é",
+   "cur": "duren",
+   "pdf": 153
+  },
+  {
+   "idx": 2463,
+   "prev": "ébér",
+   "cur": "ebleg",
+   "pdf": 154
+  },
+  {
+   "idx": 2466,
+   "prev": "écér",
+   "cur": "eclek-ectek",
+   "pdf": 154
+  },
+  {
+   "idx": 2469,
+   "prev": "édab",
+   "cur": "edan",
+   "pdf": 154
+  }
+ ],
+ "total_entries": 10694,
+ "total_subentries": 4012,
+ "lemmas_with_alt": 1024,
+ "entries_without_senses": 2,
+ "homonym_count": 1003,
+ "neck": 976
+}
