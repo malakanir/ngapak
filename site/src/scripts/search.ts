@@ -1,5 +1,6 @@
 // Pencarian sisi klien dengan MiniSearch (indeks dibangun sekali saat halaman dibuka).
 import MiniSearch, { type SearchResult } from 'minisearch';
+import { posClass } from '../lib/pos';
 
 interface Doc {
   id: string;
@@ -121,7 +122,7 @@ export async function initSearch(): Promise<void> {
       li.innerHTML =
         `<div class="r-head">` +
         `<a class="r-lemma" href="${detailBase}${encodeURIComponent(r.id)}/">${highlight(lemmaShown, modeNow === 'lema' ? terms : [])}</a>` +
-        (r.pos ? `<span class="pos-tag">${esc(r.pos)}</span>` : '') +
+        (r.pos ? `<span class="pos-tag pos-${posClass(String(r.pos))}">${esc(r.pos)}</span>` : '') +
         `</div>` +
         (def ? `<div class="r-def">${highlight(def, modeNow === 'arti' ? terms : [])}</div>` : '');
       frag.appendChild(li);

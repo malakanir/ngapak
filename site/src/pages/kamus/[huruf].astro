@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getEntries, getMeta, letterOf, truncate, type Entry } from '../../lib/data';
 import { href } from '../../lib/url';
+import { posClass } from '../../lib/pos';
 
 export function getStaticPaths() {
   const entries = getEntries();
@@ -22,41 +23,107 @@ export function getStaticPaths() {
   }));
 }
 
-const { ch, count, items } = Astro.props;
+const { ch, count, items } = Astro.props as { ch: string; count: number; items: Entry[] };
 const letters = getMeta().letters;
 const idx = letters.findIndex((l) => l.ch === ch);
 const prev = idx > 0 ? letters[idx - 1] : null;
 const next = idx < letters.length - 1 ? letters[idx + 1] : null;
-const subtitle = `/kamus/${ch.toLowerCase()}/`;
+
+// --- kelompok sub-huruf (Ka, Ke, Kl, …) berdasarkan dua huruf pertama lema
+interface Group {
+  key: string;
+  label: string;
+  id: string;
+  items: Entry[];
+}
+const groupMap = new Map<string, Group>();
+for (const e of items) {
+  const norm = (e.lemma || '').normalize('NFC').trim().toLowerCase();
+  const key = norm.slice(0, 2);
+  const id = 'g-' + key.replace(/[^a-z0-9é]/g, '');
+  if (!groupMap.has(key)) {
+    groupMap.set(key, { key, label: key.charAt(0).toUpperCase() + key.slice(1), id, items: [] });
+  }
+  groupMap.get(key)!.items.push(e);
+}
+const groups = [...groupMap.values()].sort((a, b) => a.label.localeCompare(b.label, 'id'));
+const grouped = groups.length > 1;
 ---
 
-<Base title={`Lema huruf ${ch}`} description={`Daftar ${count} lema Kamus Bahasa Jawa Banyumasan–Indonesia yang berawalan huruf ${ch}.`} page="kamus">
-  <div class="wrap page">
+<Base
+  title={`Lema huruf ${ch}`}
+  description={`Daftar ${count} lema Kamus Bahasa Jawa Banyumasan–Indonesia yang berawalan huruf ${ch}.`}
+  page="kamus"
+>
+  <nav class="letter-nav" aria-label="Navigasi huruf A–Y dan kelompok sub-huruf">
+    <div class="wrap">
+      <div class="ln-letters">
+        {letters.map((l) => (
+          <a
+            href={href(`kamus/${l.ch.toLowerCase()}/`)}
+            aria-current={l.ch === ch ? 'page' : undefined}
+            title={`Huruf ${l.ch} · ${l.count} lema`}
+          >
+            {l.ch}
+            <span class="ln-n">{l.count}</span>
+          </a>
+        ))}
+      </div>
+      {grouped && (
+        <div class="ln-groups" aria-label={`Kelompok sub-huruf ${ch}`}>
+          {groups.map((g) => (
+            <a href={`#${g.id}`} title={`${g.label} · ${g.items.length} lema`}>
+              {g.label}
+              <span class="ln-gn"> {g.items.length}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </nav>
+
+  <div class="wrap page" style="padding-top:1.2rem">
     <p class="breadcrumb"><a href={href('')}>Beranda</a> › Huruf {ch}</p>
     <h1>Huruf {ch}</h1>
-    <p class="muted">{count} lema berawalan {ch}.</p>
+    <p class="muted">
+      {count} lema berawalan {ch}{grouped ? ', dikelompokkan menurut dua huruf pertamanya.' : '.'}
+    </p>
 
-    <nav class="letters" style="margin-bottom:1.4rem" aria-label="Huruf lain">
-      {letters.map((l) => (
-        <a class="letter-card" href={href(`kamus/${l.ch.toLowerCase()}/`)} aria-current={l.ch === ch ? 'page' : undefined} style={l.ch === ch ? 'border-color:var(--accent);background:var(--accent-soft)' : undefined}>
-          <span class="ch">{l.ch}</span>
-          <span class="n">{l.count}</span>
-        </a>
-      ))}
-    </nav>
-
-    <ul class="entry-list">
-      {items.map((e) => (
-        <li>
-          <div class="head">
-            <a class="lemma" href={href(`lema/${e.id}/`)}>{e.lemma}</a>
-            {e.homonym && <span class="hom">{e.homonym}</span>}
-            {e.pos && <span class="pos-tag">{e.pos}</span>}
-          </div>
-          <div class="def">{truncate(e.text || '(belum ada definisi)', 130)}</div>
-        </li>
-      ))}
-    </ul>
+    {grouped ? (
+      groups.map((g) => (
+        <section>
+          <h2 class="letter-group" id={g.id}>
+            {g.label}
+            <span class="lg-count">{g.items.length} lema</span>
+          </h2>
+          <ul class="entry-list">
+            {g.items.map((e) => (
+              <li>
+                <div class="head">
+                  <a class="lemma" href={href(`lema/${e.id}/`)}>{e.lemma}</a>
+                  {e.homonym && <span class="hom">{e.homonym}</span>}
+                  {e.pos && <span class={`pos-tag pos-${posClass(e.pos)}`}>{e.pos}</span>}
+                </div>
+                <div class="def">{truncate(e.text || '(belum ada definisi)', 130)}</div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    ) : (
+      <ul class="entry-list">
+        {items.map((e) => (
+          <li>
+            <div class="head">
+              <a class="lemma" href={href(`lema/${e.id}/`)}>{e.lemma}</a>
+              {e.homonym && <span class="hom">{e.homonym}</span>}
+              {e.pos && <span class={`pos-tag pos-${posClass(e.pos)}`}>{e.pos}</span>}
+            </div>
+            <div class="def">{truncate(e.text || '(belum ada definisi)', 130)}</div>
+          </li>
+        ))}
+      </ul>
+    )}
 
     <div class="pager">
       {prev ? <a href={href(`kamus/${prev.ch.toLowerCase()}/`)}><span class="dir">← Sebelumnya</span>Huruf {prev.ch}</a> : <span />}

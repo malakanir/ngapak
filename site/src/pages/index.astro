@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getEntries, getMeta, truncate } from '../lib/data';
+import { getEntries, getMeta, truncate, type Entry } from '../lib/data';
 import { href } from '../lib/url';
+import { splitExample, exampleHtml } from '../lib/text';
+import { posClass } from '../lib/pos';
 
 const meta = getMeta();
 const entries = getEntries();
@@ -9,11 +11,76 @@ const entries = getEntries();
 const sample = ['abid', 'banyumasan', 'ngapak', 'kencot', 'mruput', 'guyub']
   .map((id) => entries.find((e) => e.id === id))
   .filter(Boolean);
+
+// chip kata populer di hero
+const chips = ['kencot', 'guyub', 'ngapa', 'tresna', 'dadi']
+  .map((id) => entries.find((e) => e.id === id))
+  .filter((e): e is Entry => Boolean(e));
+
+// --- Tembung dina iki: daftar kandidat tetap (dibangun sekali saat build),
+//     dipilih berdasarkan tanggal (WIB) di peramban, jadi stabil sepanjang hari.
+interface DailyItem {
+  id: string;
+  lemma: string;
+  hom: string;
+  pos: string;
+  def: string;
+  ex: string;
+}
+const DAILY_MAX = 400;
+const pool: Entry[] = entries.filter((e) => {
+  if (!e.pos || !['n', 'v', 'a'].includes(e.pos)) return false;
+  const lemma = (e.lemma || '').trim();
+  if (lemma.length < 4 || lemma.length > 16) return false;
+  if (!/^[A-Za-zÉé]+$/.test(lemma)) return false;
+  const text = (e.text || '').replace(/\s+/g, ' ').trim();
+  if (!text || /\d/.test(text) || /[>→]/.test(text)) return false;
+  return true;
+});
+const picked: DailyItem[] = [];
+const stride = Math.max(1, Math.floor(pool.length / DAILY_MAX));
+for (let i = 0; i < pool.length && picked.length < DAILY_MAX; i += stride) {
+  const e = pool[i];
+  const { def, ex } = splitExample(e.text || '');
+  const defClean = (def || e.text || '').replace(/\s+/g, ' ').trim();
+  if (defClean.length < 14 || defClean.length > 120) continue;
+  if (ex && ex.length > 160) continue;
+  picked.push({
+    id: e.id,
+    lemma: e.lemma,
+    hom: e.homonym || '',
+    pos: e.pos || '',
+    def: truncate(defClean, 150),
+    ex: ex ? truncate(ex, 150) : '',
+  });
+}
+
+// hash FNV-1a sederhana; sama persis dengan skrip klien di bawah
+function dayIndex(key: string, n: number): number {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) % n;
+}
+const todayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+const todayLabel = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta',
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(new Date());
+const today: DailyItem | undefined = picked.length ? picked[dayIndex(todayKey, picked.length)] : undefined;
+const dailyJson = JSON.stringify(picked).replace(/</g, '\\u003c');
+// (contoh HTML dirender lewat lib/text.ts)
 ---
 
 <Base page="home">
   <div class="wrap page">
-    <section>
+    <section class="hero">
+      <p class="hero-eyebrow">Kamus daring · Bahasa Jawa Banyumasan</p>
       <h1>Kamus Bahasa Jawa Banyumasan – Indonesia</h1>
       <p class="muted" style="max-width:640px">
         Kamus <strong>Ngapak</strong> dua arah: cari lema berbahasa Jawa Banyumasan beserta artinya dalam
@@ -25,10 +92,49 @@ const sample = ['abid', 'banyumasan', 'ngapak', 'kencot', 'mruput', 'guyub']
         <input type="search" name="q" placeholder="Mis. kencot, guyub, ngapa…" aria-label="Cari di kamus" autofocus />
         <button type="submit">Cari</button>
       </form>
-      <p class="small muted">Tips: di halaman pencarian ada pilihan <em>Ngapak → Indonesia</em> (cari lema) dan <em>Indonesia → Ngapak</em> (cari arti).</p>
+      <p class="small muted">
+        Tips: di halaman pencarian ada pilihan <em>Ngapak → Indonesia</em> (cari lema) dan <em>Indonesia → Ngapak</em> (cari arti).
+        Tekan <kbd class="kbd">/</kbd> untuk langsung fokus ke pencarian.
+      </p>
+
+      {chips.length > 0 && (
+        <div class="hero-chips">
+          <span class="small muted">Coba:</span>
+          {chips.map((c) => (
+            <a class="chip" href={href(`lema/${c.id}/`)}>
+              {c.lemma}
+              {c.pos && <small>{c.pos}</small>}
+            </a>
+          ))}
+        </div>
+      )}
     </section>
 
-    <section style="margin-top:2rem">
+    {picked.length > 0 && today && (
+      <section style="margin-top:2.2rem" aria-labelledby="daily-heading">
+        <div class="section-head">
+          <h2 id="daily-heading">Tembung dina iki</h2>
+          <span class="small muted">Satu lema pilihan setiap hari</span>
+        </div>
+        <article class="daily-card" id="daily-card">
+          <div class="daily-top">
+            <span class="daily-label">Lema hari ini</span>
+            <span class="daily-date" id="daily-date">{todayLabel}</span>
+          </div>
+          <div class="daily-head">
+            <a class="daily-lemma" href={href(`lema/${today.id}/`)}>{today.lemma}</a>
+            {today.hom && <span class="hom">{today.hom}</span>}
+            {today.pos && <span class={`pos-tag pos-${posClass(today.pos)}`}>{today.pos}</span>}
+          </div>
+          <p class="daily-def">{today.def}</p>
+          {today.ex && <p class="daily-ex" set:html={exampleHtml(today.ex, today.lemma)} />}
+          <a class="daily-more" href={href(`lema/${today.id}/`)}>Selengkapnya →</a>
+        </article>
+        <script type="application/json" id="daily-data" set:html={dailyJson} />
+      </section>
+    )}
+
+    <section style="margin-top:2.2rem">
       <h2>Telusuri per huruf</h2>
       <div class="letters">
         {meta.letters.map((l) => (
@@ -49,7 +155,7 @@ const sample = ['abid', 'banyumasan', 'ngapak', 'kencot', 'mruput', 'guyub']
               <div class="head">
                 <a class="lemma" href={href(`lema/${e.id}/`)}>{e.lemma}</a>
                 {e.homonym && <span class="hom">{e.homonym}</span>}
-                {e.pos && <span class="pos-tag">{e.pos}</span>}
+                {e.pos && <span class={`pos-tag pos-${posClass(e.pos)}`}>{e.pos}</span>}
               </div>
               <div class="def">{truncate(e.text || '(belum ada definisi)', 150)}</div>
             </li>
@@ -60,3 +166,66 @@ const sample = ['abid', 'banyumasan', 'ngapak', 'kencot', 'mruput', 'guyub']
     )}
   </div>
 </Base>
+
+<script>
+  import { posClass } from '../lib/pos';
+
+  interface DailyItem {
+    id: string;
+    lemma: string;
+    hom: string;
+    pos: string;
+    def: string;
+    ex: string;
+  }
+
+  const dataEl = document.getElementById('daily-data');
+  const card = document.getElementById('daily-card');
+  if (dataEl && card) {
+    const esc = (s: string): string =>
+      String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+    const dayIndex = (key: string, n: number): number => {
+      let h = 2166136261;
+      for (let i = 0; i < key.length; i++) {
+        h ^= key.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) % n;
+    };
+    const base = (document.querySelector('.site-header .brand') as HTMLAnchorElement | null)?.getAttribute('href') || '/';
+    const now = new Date();
+    const key = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(now);
+    const label = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(now);
+    const dateEl = document.getElementById('daily-date');
+    if (dateEl) dateEl.textContent = label;
+
+    let items: DailyItem[] = [];
+    try {
+      items = JSON.parse(dataEl.textContent || '[]') as DailyItem[];
+    } catch {
+      items = [];
+    }
+    if (items.length) {
+      const it = items[dayIndex(key, items.length)];
+      const url = `${base}lema/${encodeURIComponent(it.id)}/`;
+      const ex = it.ex
+        ? esc(it.ex).replace(/(^|\s)(--+|~|—|–|-)(?=\s|[.,?!;:]|$)/g, (_m, p1) => `${p1}<b>${esc(it.lemma)}</b>`)
+        : '';
+      card.innerHTML =
+        `<div class="daily-top"><span class="daily-label">Lema hari ini</span><span class="daily-date" id="daily-date">${esc(label)}</span></div>` +
+        `<div class="daily-head"><a class="daily-lemma" href="${url}">${esc(it.lemma)}</a>` +
+        (it.hom ? `<span class="hom">${esc(it.hom)}</span>` : '') +
+        (it.pos ? `<span class="pos-tag pos-${posClass(it.pos)}">${esc(it.pos)}</span>` : '') +
+        `</div>` +
+        `<p class="daily-def">${esc(it.def)}</p>` +
+        (ex ? `<p class="daily-ex">${ex}</p>` : '') +
+        `<a class="daily-more" href="${url}">Selengkapnya →</a>`;
+    }
+  }
+</script>

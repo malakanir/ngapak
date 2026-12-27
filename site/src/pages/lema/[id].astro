@@ -2,17 +2,81 @@
 import Base from '../../layouts/Base.astro';
 import { getEntries, letterOf, truncate, type Entry } from '../../lib/data';
 import { href } from '../../lib/url';
+import { splitExample, exampleHtml, escHtml } from '../../lib/text';
+import { posClass } from '../../lib/pos';
+
+interface RelatedItem {
+  id: string;
+  lemma: string;
+  homonym: string | null;
+  pos: string | null;
+}
 
 export function getStaticPaths() {
+  const norm = (s: string | null | undefined): string => (s || '').normalize('NFC').trim().toLowerCase();
   const entries = getEntries();
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const byPrefix4 = new Map<string, Entry[]>();
+  const subParents = new Map<string, string[]>();
+
+  for (const e of entries) {
+    const k = norm(e.lemma);
+    const key = k.slice(0, 4);
+    if (!byPrefix4.has(key)) byPrefix4.set(key, []);
+    byPrefix4.get(key)!.push(e);
+    for (const s of e.subentries) {
+      const sl = norm(s.lemma);
+      if (!sl) continue;
+      if (!subParents.has(sl)) subParents.set(sl, []);
+      subParents.get(sl)!.push(e.id);
+    }
+  }
+
+  const isBad = (e: Entry): boolean => /^\s*[>→]/.test(e.text || '');
+
+  function relatedTo(e: Entry): RelatedItem[] {
+    const k = norm(e.lemma);
+    const seen = new Set<string>();
+    const out: Entry[] = [];
+    const add = (x: Entry | undefined): void => {
+      if (!x || x.id === e.id || seen.has(x.id)) return;
+      seen.add(x.id);
+      out.push(x);
+    };
+    // 1) keluarga awalan: lema lain yang berbagi 4 huruf pertama, atau lema
+    //    yang salah satunya berawalan yang lain (panjang awalan ≥ 4 huruf)
+    const pool: Entry[] = [...(byPrefix4.get(k.slice(0, 4)) || [])];
+    const isPrefix = (x: Entry): boolean => {
+      const l = norm(x.lemma);
+      return l.startsWith(k) || k.startsWith(l);
+    };
+    pool
+      .filter((x) => !isBad(x))
+      .sort((a, b) => {
+        const pa = isPrefix(a) ? 0 : 1;
+        const pb = isPrefix(b) ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        const da = Math.abs(norm(a.lemma).length - k.length);
+        const db = Math.abs(norm(b.lemma).length - k.length);
+        if (da !== db) return da - db;
+        return a.lemma.localeCompare(b.lemma, 'id');
+      })
+      .forEach(add);
+    // 2) entri yang memuat lema ini sebagai sublema
+    for (const pid of subParents.get(e.id) || []) add(byId.get(pid));
+    // 3) sublema entri ini yang juga punya lema sendiri
+    for (const s of e.subentries) add(byId.get(norm(s.lemma)));
+    return out.slice(0, 8).map((x) => ({ id: x.id, lemma: x.lemma, homonym: x.homonym, pos: x.pos }));
+  }
+
+  const prevOf = new Map<string, string>();
+  const nextOf = new Map<string, string>();
   const byLetter = new Map<string, Entry[]>();
   for (const e of entries) {
     const ch = letterOf(e);
     if (!byLetter.has(ch)) byLetter.set(ch, []);
     byLetter.get(ch)!.push(e);
   }
-  const prevOf = new Map<string, string>();
-  const nextOf = new Map<string, string>();
   for (const list of byLetter.values()) {
     for (let i = 0; i < list.length; i++) {
       if (i > 0) prevOf.set(list[i].id, list[i - 1].id);
@@ -25,11 +89,17 @@ export function getStaticPaths() {
       entry: e,
       prevId: prevOf.get(e.id) || null,
       nextId: nextOf.get(e.id) || null,
+      related: relatedTo(e),
     },
   }));
 }
 
-const { entry, prevId, nextId } = Astro.props as { entry: Entry; prevId: string | null; nextId: string | null };
+const { entry, prevId, nextId, related } = Astro.props as {
+  entry: Entry;
+  prevId: string | null;
+  nextId: string | null;
+  related: RelatedItem[];
+};
 const entries = getEntries();
 const prev = prevId ? entries.find((e) => e.id === prevId) : null;
 const next = nextId ? entries.find((e) => e.id === nextId) : null;
@@ -37,16 +107,26 @@ const ch = letterOf(entry);
 
 // Senses: kalau lebih dari satu, tampilkan bernomor dengan angka di depan teks dirapikan
 const multiple = entry.senses.length > 1;
-const senses = entry.senses.map((s) => ({
-  n: s.n,
-  text: String(s.text || '').replace(new RegExp(`^\\s*${s.n}[.)]?\\s*`), '').trim() || String(s.text || '').trim(),
-}));
+const senses = entry.senses.map((s) => {
+  const raw =
+    String(s.text || '')
+      .replace(new RegExp(`^\\s*${s.n}[.)]?\\s*`), '')
+      .trim() || String(s.text || '').trim();
+  const { def, ex } = splitExample(raw);
+  return { n: s.n, def, defHtml: escHtml(def), exHtml: ex ? exampleHtml(ex, entry.lemma) : '' };
+});
+const single = splitExample(entry.text || '');
 const hasDef = Boolean((entry.text || '').trim());
+const subentries = entry.subentries.map((s) => {
+  const { ex } = splitExample(s.text || '');
+  return { ...s, exHtml: ex ? exampleHtml(ex, entry.lemma) : '' };
+});
 
-const description = `${entry.lemma}${entry.homonym ? ' ' + entry.homonym : ''}${entry.pos ? ` (${entry.pos})` : ''}: ${truncate(entry.text || 'lema Kamus Bahasa Jawa Banyumasan–Indonesia', 140)}`;
-
-const title = `${entry.lemma}${entry.homonym ? ' ' + entry.homonym : ''}`;
+const lemmaDisplay = `${entry.lemma}${entry.homonym ? ' ' + entry.homonym : ''}`;
+const description = `${lemmaDisplay}${entry.pos ? ` (${entry.pos})` : ''}: ${truncate(entry.text || 'lema Kamus Bahasa Jawa Banyumasan–Indonesia', 140)}`;
+const title = lemmaDisplay;
 const common = new Set(['n', 'v', 'a', 'adv', 'p', 'pron', 'num', 'konj', 'ket', 'krm', 'ew']);
+const copyText = `${lemmaDisplay}${entry.pos ? ` (${entry.pos})` : ''}: ${entry.text || '(belum ada definisi)'}`;
 ---
 
 <Base title={title} description={description} page="lema">
@@ -61,7 +141,7 @@ const common = new Set(['n', 'v', 'a', 'adv', 'p', 'pron', 'num', 'konj', 'ket',
     </div>
 
     <div class="lemma-meta">
-      {entry.pos && <span class="pos-tag">{entry.pos}</span>}
+      {entry.pos && <span class={`pos-tag pos-${posClass(entry.pos)}`}>{entry.pos}</span>}
       {entry.alternates.length > 0 && (
         <span class="alts">Varian: <b>{entry.alternates.join(', ')}</b></span>
       )}
@@ -70,30 +150,70 @@ const common = new Set(['n', 'v', 'a', 'adv', 'p', 'pron', 'num', 'konj', 'ket',
       {entry.pos && !common.has(entry.pos) && <span class="small muted">kelas kata: {entry.pos}</span>}
     </div>
 
+    <div class="lemma-actions">
+      <button class="btn-ghost" id="copy-btn" type="button" data-copy-text={copyText}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+        </svg>
+        Salin definisi
+      </button>
+      <button class="btn-ghost" id="share-btn" type="button" data-share-title={lemmaDisplay}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.6" />
+          <circle cx="6" cy="12" r="2.6" />
+          <circle cx="18" cy="19" r="2.6" />
+          <path d="m8.4 10.8 7.2-4.4M8.4 13.2l7.2 4.4" />
+        </svg>
+        Bagikan
+      </button>
+      <span id="copy-status" class="small muted" role="status" aria-live="polite"></span>
+    </div>
+
     <div class="card">
       {hasDef ? (
         multiple ? (
           <ol class="defs plain">
             {senses.map((s) => (
-              <li><span class="num">{s.n}.</span><span class="body">{s.text}</span></li>
+              <li>
+                <span class="num">{s.n}.</span>
+                <div class="body" style="display:inline">
+                  <span class="def-line">{s.def}</span>
+                  {s.exHtml && (
+                    <div class="example">
+                      <span class="ex-label">Contoh pemakaian</span>
+                      <span set:html={s.exHtml} />
+                    </div>
+                  )}
+                </div>
+              </li>
             ))}
           </ol>
         ) : (
-          <div class="body" style="font-size:1.08rem">{entry.text}</div>
+          <div class="body" style="font-size:1.08rem">
+            <span class="def-line">{single.def}</span>
+            {single.ex && (
+              <div class="example">
+                <span class="ex-label">Contoh pemakaian</span>
+                <span set:html={exampleHtml(single.ex, entry.lemma)} />
+              </div>
+            )}
+          </div>
         )
       ) : (
         <p class="muted" style="margin:0">(belum ada definisi pada data hasil OCR)</p>
       )}
 
-      {entry.subentries.length > 0 && (
+      {subentries.length > 0 && (
         <section class="subs">
-          <h2>Sublema ({entry.subentries.length})</h2>
+          <h2>Sublema ({subentries.length})</h2>
           <ul>
-            {entry.subentries.map((s) => (
+            {subentries.map((s) => (
               <li>
                 <span class="sub-lemma">{s.lemma}</span>
-                {s.pos && <span class="pos-tag" style="margin-left:.35rem">{s.pos}</span>}
+                {s.pos && <span class={`pos-tag pos-${posClass(s.pos)}`} style="margin-left:.35rem">{s.pos}</span>}
                 {s.text && <span class="sub-def"> — {s.text}</span>}
+                {s.exHtml && <span class="sub-ex">Contoh: <span set:html={s.exHtml} /></span>}
               </li>
             ))}
           </ul>
@@ -106,6 +226,23 @@ const common = new Set(['n', 'v', 'a', 'adv', 'p', 'pron', 'num', 'konj', 'ket',
       Data hasil OCR; <a href={href('tentang/')}>ada kemungkinan salah baca</a>.
     </p>
 
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Lema terkait</h2>
+        <ul>
+          {related.map((r) => (
+            <li>
+              <a href={href(`lema/${r.id}/`)}>
+                {r.lemma}
+                {r.homonym && ` ${r.homonym}`}
+                {r.pos && <span class={`pos-tag pos-${posClass(r.pos)}`}>{r.pos}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <div class="pager">
       {prev ? (
         <a href={href(`lema/${prev.id}/`)}><span class="dir">← Sebelumnya</span>{prev.lemma}{prev.homonym ? ` ${prev.homonym}` : ''}</a>
@@ -115,4 +252,8 @@ const common = new Set(['n', 'v', 'a', 'adv', 'p', 'pron', 'num', 'konj', 'ket',
       ) : <span />}
     </div>
   </article>
+
+  <script>
+    import '../../scripts/lema';
+  </script>
 </Base>
