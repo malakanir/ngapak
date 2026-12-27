@@ -23,17 +23,24 @@ data/entries.json (repo root)
    └─ site/scripts/prepare-data.mjs  (npm run prepare-data)
         ├─ site/src/data/entries.json   (tidak di-commit; dipakai saat build)
         ├─ site/src/data/meta.json      (jumlah/huruf/statistik koreksi)
-        └─ site/public/data/search.json (indeks MiniSearch, 10.694 dokumen)
+        └─ site/public/data/search.json (indeks MiniSearch, 10.692 dokumen)
 ```
 
 `site/astro.config.mjs` menentukan `site` dan `base`:
 
 | Lingkungan | site | base |
 |---|---|---|
-| GitHub Actions, repo `user/ngapak` | `https://user.github.io` | `/ngapak/` |
+| ada `site/public/CNAME` (kini `ngapak.malakanir.my.id`) | `https://ngapak.malakanir.my.id` | `/` |
+| GitHub Actions, repo `user/ngapak` (tanpa CNAME) | `https://user.github.io` | `/ngapak/` |
 | GitHub Actions, repo `user/user.github.io` | `https://user.github.io` | `/` |
-| lokal (tanpa env) | `https://malakanir.github.io` | `/ngapak/` |
+| lokal tanpa CNAME | `https://malakanir.github.io` | `/ngapak/` |
 | env `SITE_URL` / `BASE_PATH` | ditimpa manual | ditimpa manual |
+
+Karena domain kustom disajikan di akar domain, semua aset, tautan internal, dan
+kanonik memakai `/` (bukan `/ngapak/`). `public/CNAME` ikut tersalin ke `dist/`
+sehingga GitHub Pages mengikat domain kustom ke artefak deploy.
+Syarat sekali di repo: DNS `CNAME ngapak.malakanir.my.id → malakanir.github.io`,
+Settings → Pages → Custom domain, dan Enforce HTTPS.
 
 ## Deploy
 
@@ -50,7 +57,7 @@ Syarat sekali di repo GitHub: **Settings → Pages → Source = GitHub Actions**
 ```powershell
 cd site
 npm install
-npm run dev      # http://localhost:4321/ngapak/
+npm run dev      # http://localhost:4321/ (base / karena CNAME)
 npm run build    # dist/
 npm run preview
 ```

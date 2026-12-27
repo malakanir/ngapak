@@ -4,8 +4,8 @@ Situs kamus daring dua arah (Ngapak ↔ Indonesia) yang dibangun dari hasil OCR
 *Kamus Bahasa Jawa Banyumasan–Indonesia* (Balai Bahasa Provinsi Jawa Tengah, 2015),
 karya berstatus domain publik.
 
-- **Situs**: https://malakanir.github.io/ngapak/ (Astro, statis, di GitHub Pages)
-- **Data**: 10.694 lema + 4.012 sublema → `data/entries.json` (hasil OCR + parsing)
+- **Situs**: https://ngapak.malakanir.my.id/ (domain kustom GitHub Pages, Astro statis; `malakanir.github.io/ngapak/` dialihkan ke sana)
+- **Data**: 10.692 lema + 4.012 sublema → `data/entries.json` (hasil OCR + parsing)
 
 ## Struktur
 
@@ -38,7 +38,7 @@ Butuh Node.js ≥ 22 dan Python 3 (hanya jika ingin membangun ulang data OCR).
 ```powershell
 cd site
 npm install
-npm run dev      # http://localhost:4321/ngapak/
+npm run dev      # http://localhost:4321/ (domain kustom → base /)
 npm run build    # hasil statis di site/dist/
 ```
 
@@ -47,8 +47,9 @@ membaca `../data/entries.json` lalu menulis `src/data/entries.json`,
 `src/data/meta.json`, dan `public/data/search.json` (semua hasil generate, di-.gitignore).
 
 Base path dan URL situs diatur otomatis di `astro.config.mjs`:
-- di GitHub Actions (`GITHUB_REPOSITORY=user/ngapak`) → `site=https://user.github.io`, `base=/ngapak/`
-- lokal → default `https://malakanir.github.io`, `base=/ngapak/`
+- bila ada `site/public/CNAME` (sekarang `ngapak.malakanir.my.id`) → `site=https://<domain>`, `base=/`
+- di GitHub Actions tanpa CNAME (`GITHUB_REPOSITORY=user/ngapak`) → `site=https://user.github.io`, `base=/ngapak/`
+- lokal tanpa CNAME → default `https://malakanir.github.io`, `base=/ngapak/`
 - bisa ditimpa lewat env `SITE_URL` dan `BASE_PATH`
 
 ## Pipeline data
