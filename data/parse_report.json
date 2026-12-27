@@ -1,7 +1,7 @@
 {
  "pages": 489,
  "columns": 976,
- "heads": 10694,
+ "heads": 10693,
  "subs": 4012,
  "cont_lines": 18348,
  "head_without_pos": [
@@ -564,11 +564,6 @@
    "pdf": 140,
    "col": "R",
    "line": "dhangsak, kedhangsakan"
-  },
-  {
-   "pdf": 141,
-   "col": "L",
-   "line": "oe Jawa Banyumasan - Indon"
   },
   {
    "pdf": 141,
@@ -2642,7 +2637,8 @@
  "pages_no_head": [],
  "suspect_head_words": [],
  "bl_fixes": 7,
- "alpha_violations": 160,
+ "header_artifacts_removed": 1,
+ "alpha_violations": 158,
  "alpha_violation_sample": [
   {
    "idx": 472,
@@ -2681,61 +2677,61 @@
    "pdf": 135
   },
   {
-   "idx": 2179,
-   "prev": "oe",
-   "cur": "dhébad",
-   "pdf": 141
-  },
-  {
-   "idx": 2192,
+   "idx": 2191,
    "prev": "dhekok",
    "cur": "asia",
    "pdf": 141
   },
   {
-   "idx": 2230,
-   "prev": "kamus",
-   "cur": "dhépak",
-   "pdf": 143
-  },
-  {
-   "idx": 2247,
+   "idx": 2245,
    "prev": "dhidhih",
    "cur": "asia",
    "pdf": 143
   },
   {
-   "idx": 2317,
+   "idx": 2315,
    "prev": "ndhungsak-ndhungsak",
    "cur": "dhungsal",
    "pdf": 147
   },
   {
-   "idx": 2454,
+   "idx": 2452,
    "prev": "é",
    "cur": "duren",
    "pdf": 153
   },
   {
-   "idx": 2463,
+   "idx": 2461,
    "prev": "ébér",
    "cur": "ebleg",
    "pdf": 154
   },
   {
-   "idx": 2466,
+   "idx": 2464,
    "prev": "écér",
    "cur": "eclek-ectek",
    "pdf": 154
   },
   {
-   "idx": 2469,
+   "idx": 2467,
    "prev": "édab",
    "cur": "edan",
    "pdf": 154
+  },
+  {
+   "idx": 2475,
+   "prev": "égin",
+   "cur": "egla",
+   "pdf": 154
+  },
+  {
+   "idx": 2479,
+   "prev": "égrang",
+   "cur": "ehe",
+   "pdf": 155
   }
  ],
- "total_entries": 10694,
+ "total_entries": 10692,
  "total_subentries": 4012,
  "lemmas_with_alt": 1024,
  "entries_without_senses": 2,

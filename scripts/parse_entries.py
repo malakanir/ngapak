@@ -343,6 +343,14 @@ def main():
                 if len(toks) == 0:
                     continue
                 x0 = ws[0]["l"]
+                joined = " ".join(toks)
+                # filter potongan header halaman berlari (mis. "Jawa Banyumasan - Indon")
+                # yang tidak punya tag kelas kata dan sering terbaca sebagai lema.
+                if (not any(norm_tag(t) for t in toks[1:])) and re.search(
+                    r"(Kamus|Rahasa|Bahasa)\b.*\bBanyumasan\b|\bBanyumasan\s*[-\u2013]\s*Indon\b|\bIndon\s*:?\s*tangan\b|\bIndon\s*$",
+                    joined, re.I,
+                ):
+                    continue
                 is_head = x0 <= base + 14 and is_word_start(toks[0]) and len(toks) >= 2
                 if is_head:
                     # filter judul halaman (baris besar di atas, mis. KAMUS BAHASA ...)
@@ -438,6 +446,17 @@ def main():
                 e["lemma"] = "bl" + lm[2:]
                 fixed_bl += 1
     report["bl_fixes"] = fixed_bl
+    # buang lema palsu hasil OCR header halaman berlari (tanpa kelas kata,
+    # mis. "Kamus Rahasa Jawa Banvumasan - Indon: tangan")
+    hdr_re = re.compile(
+        r"\b(Banyumasan|Banvumasan)\s*[-\u2013]\s*Indon\b|\bIndon\s*:?\s*tangan\b", re.I
+    )
+    before = len(entries)
+    entries = [
+        e for e in entries
+        if e.get("pos") or not hdr_re.search((e.get("headword_raw") or "") + " " + (e.get("text") or ""))
+    ]
+    report["header_artifacts_removed"] = before - len(entries)
     # id unik: lemma + homonym
     seen = {}
     for e in entries:
